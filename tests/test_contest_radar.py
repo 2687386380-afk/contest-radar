@@ -133,6 +133,11 @@ def cf_payload(now_ts):
     }
 
 
+def _cf_fetcher(now_ts):
+    """按固定时间戳生成 Codeforces 载荷的注入抓取器。"""
+    return lambda url: json.dumps(cf_payload(now_ts))
+
+
 class TestCodeforcesParsing(unittest.TestCase):
     def setUp(self):
         self.now = sat_ts(week_offset=10, hour=8)
@@ -2339,6 +2344,246 @@ class TestThemeContrast(unittest.TestCase):
                 match = re.search(selector + r"\s*\{([^}]*)\}", css)
                 self.assertIsNotNone(match, "样式表缺少 %s" % selector)
                 self.assertNotIn("#", match.group(1), "%s 必须走主题 token" % selector)
+
+
+def _parse_frontmatter(text):
+    """纯标准库解析 SKILL.md 的 YAML frontmatter，只取顶层键值。"""
+    if not text.startswith("---\n"):
+        raise AssertionError("SKILL.md 必须以 YAML frontmatter 开头")
+    _, _, rest = text.partition("---\n")
+    block, _, body = rest.partition("\n---")
+    fields = {}
+    for line in block.splitlines():
+        if not line.strip() or line[:1] in (" ", "\t", "#"):
+            continue
+        match = re.match(r"^([A-Za-z][\w-]*):\s*(.*)$", line)
+        if match:
+            fields[match.group(1)] = match.group(2).strip()
+    return fields, body
+
+
+class TestAgentSkill(unittest.TestCase):
+    """skills/contest-radar/SKILL.md 遵循 agentskills 开放规范。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.path = ROOT / "skills" / "contest-radar" / "SKILL.md"
+        cls.text = cls.path.read_text(encoding="utf-8")
+        cls.fields, cls.body = _parse_frontmatter(cls.text)
+
+    def test_skill_lives_in_a_directory_named_after_the_skill(self):
+        self.assertTrue(self.path.is_file())
+        self.assertEqual(self.path.parent.name, "contest-radar")
+        self.assertEqual(self.fields.get("name"), "contest-radar")
+
+    def test_name_follows_the_agentskills_naming_rules(self):
+        name = self.fields["name"]
+        self.assertRegex(name, r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+        self.assertLessEqual(len(name), 64)
+
+    def test_description_is_present_and_within_the_spec_limit(self):
+        description = self.fields.get("description", "")
+        self.assertTrue(description)
+        self.assertLessEqual(len(description), 1024)
+
+    def test_description_names_the_trigger_scenarios(self):
+        description = self.fields["description"]
+        for token in ("Codeforces", "冲突", "保研", "美研", "大厂", "API Key"):
+            with self.subTest(token=token):
+                self.assertIn(token, description)
+
+    def test_body_points_at_the_public_snapshot(self):
+        self.assertIn(export_snapshot.SNAPSHOT_URL, self.body)
+        self.assertIn("零 API Key", self.body)
+
+    def test_body_covers_schedule_conflict_and_recommendation(self):
+        for token in ("start_ts", "duration_s", "冲突", "国内保研", "美研科研", "大厂校招"):
+            with self.subTest(token=token):
+                self.assertIn(token, self.body)
+
+    def test_body_keeps_the_red_lines(self):
+        for token in ("绝不编造", "deadline", "隐私隔离", "零鉴权"):
+            with self.subTest(token=token):
+                self.assertIn(token, self.body)
+
+    def test_no_hardcoded_local_paths(self):
+        pattern = re.compile(r"\b[A-Za-z]:[\\/]|/Users/|\\\\Users\\\\")
+        self.assertIsNone(pattern.search(self.text))
+
+
+class TestLlmsTxt(unittest.TestCase):
+    """static/llms.txt：llmstxt.org 结构 + 真实赛程 + 23 项图谱 + 零虚构 DDL + 隐私隔离。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.now = sat_ts(week_offset=10, hour=8)
+        cls.snapshot = export_snapshot.build_snapshot(fetcher=_cf_fetcher(cls.now),
+                                                      now_ts=cls.now)
+        cls.text = export_snapshot.build_llms_txt(cls.snapshot)
+        cls.lines = cls.text.splitlines()
+
+    def _sections(self):
+        sections, current = {}, None
+        for line in self.lines:
+            if line.startswith("## "):
+                current = line[3:].strip()
+                sections[current] = []
+            elif current is not None:
+                sections[current].append(line)
+        return sections
+
+    def test_single_h1_with_a_blockquote_summary(self):
+        self.assertEqual(self.lines[0], "# Contest Radar")
+        self.assertEqual([line for line in self.lines if line.startswith("# ")],
+                         ["# Contest Radar"])
+        body_lines = [line for line in self.lines[1:] if line.strip()]
+        self.assertTrue(body_lines[0].startswith("> "))
+
+    def test_sections_are_h2_lists_of_links(self):
+        sections = self._sections()
+        self.assertIn("Optional", sections)
+        self.assertEqual([line for line in self.lines if line.startswith("###")], [])
+        for title, lines in sections.items():
+            for line in lines:
+                if line.startswith("- "):
+                    with self.subTest(section=title):
+                        self.assertRegex(line, r"^- \[[^\n]*?\]\(https?://[^)\s]+\)")
+
+    def test_machine_readable_entries_are_listed(self):
+        for url in (export_snapshot.SNAPSHOT_URL, export_snapshot.SKILL_URL,
+                    export_snapshot.SITE_URL):
+            with self.subTest(url=url):
+                self.assertIn(url, self.text)
+
+    def test_upcoming_contests_come_from_source_timestamps(self):
+        upcoming = self.snapshot["live"]["upcoming"]
+        self.assertTrue(upcoming)
+        for item in upcoming:
+            with self.subTest(title=item["title"]):
+                self.assertIn(item["url"], self.text)
+                self.assertIn(item["start_local"], self.text)
+                self.assertIn(str(item["start_ts"]), self.text)
+
+    def test_catalog_index_is_grouped_by_category(self):
+        entries = self.snapshot["catalog"]["entries"]
+        self.assertEqual(len(entries), len(catalog.CATALOG))
+        for category in catalog.CATEGORIES:
+            bucket = [entry for entry in entries if entry["category"] == category["key"]]
+            with self.subTest(category=category["key"]):
+                self.assertIn("## 权威竞赛图谱：%s（%d 项）" % (category["name"], len(bucket)),
+                              self.text)
+        catalog_lines = [line for line in self.lines if "周期规律：" in line]
+        self.assertEqual(len(catalog_lines), len(entries))
+        for entry in entries:
+            with self.subTest(entry=entry["id"]):
+                self.assertIn(entry["official_url"], self.text)
+
+    def test_catalog_lines_never_carry_a_precise_date(self):
+        self.assertIn("绝不编造未公布的报名截止日期", self.text)
+        for line in self.lines:
+            if "周期规律：" not in line:
+                continue
+            with self.subTest(line=line[:40]):
+                self.assertIsNone(
+                    re.search(r"\d{4}-\d{2}-\d{2}|\d{4}年\d{1,2}月\d{1,2}日", line))
+
+    def test_generation_never_touches_private_planning_data(self):
+        for forbidden in ("plans", "custom", "teammates", "contest_radar.db"):
+            with self.subTest(token=forbidden):
+                self.assertNotIn(forbidden, self.text)
+        with mock.patch.object(planner, "Database",
+                               side_effect=AssertionError("llms.txt 不得读取个人数据库")):
+            text = export_snapshot.build_llms_txt(
+                export_snapshot.build_snapshot(fetcher=_cf_fetcher(self.now),
+                                               now_ts=self.now))
+        self.assertEqual(text, self.text)
+
+    def test_write_llms_is_atomic_and_leaves_no_temp_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "llms.txt"
+            written = export_snapshot.write_llms(target, self.snapshot)
+            self.assertEqual(written, target)
+            self.assertEqual(target.read_text(encoding="utf-8"), self.text)
+            self.assertEqual([item.name for item in Path(tmp).iterdir()], ["llms.txt"])
+
+    def test_main_writes_snapshot_and_llms_together(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "data" / "snapshot.json"
+            code = export_snapshot.main(["--output", str(target), "--quiet"],
+                                        fetcher=_cf_fetcher(self.now), now_ts=self.now)
+            self.assertEqual(code, 0)
+            self.assertTrue(target.is_file())
+            llms = Path(tmp) / "llms.txt"
+            self.assertTrue(llms.is_file())
+            self.assertEqual(llms.read_text(encoding="utf-8"), self.text)
+
+    def test_llms_output_flag_overrides_the_default_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "snapshot.json"
+            custom = Path(tmp) / "agent" / "llms.txt"
+            code = export_snapshot.main(
+                ["--output", str(target), "--llms-output", str(custom), "--quiet"],
+                fetcher=_cf_fetcher(self.now), now_ts=self.now)
+            self.assertEqual(code, 0)
+            self.assertTrue(custom.is_file())
+            self.assertFalse((Path(tmp) / "llms.txt").exists())
+
+    def test_previous_llms_is_kept_when_every_source_fails(self):
+        def boom(url):
+            raise urllib.error.URLError("offline")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "snapshot.json"
+            target.write_text("{}", encoding="utf-8")
+            llms = Path(tmp) / "llms.txt"
+            llms.write_text("上一份导读", encoding="utf-8")
+            code = export_snapshot.main(["--output", str(target), "--quiet"],
+                                        fetcher=boom, now_ts=self.now)
+            self.assertEqual(code, 1)
+            self.assertEqual(llms.read_text(encoding="utf-8"), "上一份导读")
+
+    def test_default_llms_path_sits_next_to_the_static_site(self):
+        self.assertEqual(export_snapshot.DEFAULT_LLMS_OUTPUT, STATIC_DIR / "llms.txt")
+        self.assertEqual(export_snapshot.resolve_llms_path(export_snapshot.DEFAULT_OUTPUT),
+                         export_snapshot.DEFAULT_LLMS_OUTPUT)
+
+    def test_committed_llms_txt_satisfies_the_contract(self):
+        text = (STATIC_DIR / "llms.txt").read_text(encoding="utf-8")
+        lines = text.splitlines()
+        self.assertEqual(lines[0], "# Contest Radar")
+        self.assertTrue([line for line in lines[1:] if line.strip()][0].startswith("> "))
+        self.assertIn(export_snapshot.SNAPSHOT_URL, text)
+        self.assertIn(export_snapshot.SKILL_URL, text)
+        self.assertEqual(len([line for line in lines if "周期规律：" in line]),
+                         len(catalog.CATALOG))
+        for forbidden in ("plans", "custom", "teammates", "contest_radar.db"):
+            with self.subTest(token=forbidden):
+                self.assertNotIn(forbidden, text)
+
+    def test_workflow_publishes_llms_txt(self):
+        self.assertIn("static/llms.txt", WORKFLOW_PATH.read_text(encoding="utf-8"))
+
+
+class TestLlmsLinkContract(unittest.TestCase):
+    """static/index.html 用 <link rel="alternate"> 声明 markdown 备用入口。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = (STATIC_DIR / "index.html").read_text(encoding="utf-8")
+        cls.head = cls.html.partition("</head>")[0]
+
+    def test_head_declares_the_markdown_alternate(self):
+        self.assertIn('<link rel="alternate" type="text/markdown" href="./llms.txt">',
+                      self.head)
+
+    def test_alternate_link_stays_relative(self):
+        match = re.search(r"<link rel=\"alternate\"[^>]*>", self.head)
+        self.assertIsNotNone(match)
+        self.assertIn('href="./llms.txt"', match.group(0))
+        self.assertNotIn("http", match.group(0))
+
+    def test_the_referenced_file_is_published(self):
+        self.assertTrue((STATIC_DIR / "llms.txt").is_file())
 
 
 if __name__ == "__main__":

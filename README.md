@@ -152,7 +152,7 @@ SQLite 文件默认落在 `./data/contest_radar.db`，首次启动自动创建�
 
 2. **开启自动更新**：仓库已内置 `.github/workflows/update-contest-radar.yml`，推上 GitHub 后自动生效：
    - `schedule: 0 */6 * * *` 每 6 小时跑一次，也可手动 `workflow_dispatch` 触发；
-   - 重新导出并提交 `static/data/snapshot.json`，没有变化就跳过提交。
+   - 重新导出并提交 `static/data/snapshot.json` 与 `static/llms.txt`，没有变化就跳过提交。
 
 3. **开启 GitHub Pages**：仓库 `Settings → Pages`，`Source` 选 `Deploy from a branch` + `main` 分支 `/ (root)`，
    访问 `https://<你的用户名>.github.io/<仓库名>/static/index.html` 即可。
@@ -181,6 +181,21 @@ SQLite 文件默认落在 `./data/contest_radar.db`，首次启动自动创建�
 | GET / POST | `/api/sources` | 列出 / 添加竞赛源（内置 Codeforces 源不可删除） |
 | DELETE | `/api/sources/{id}` | 删除自定义竞赛源 |
 | GET | `/api/export/markdown` | 导出 Notion Markdown 表格 |
+
+## AI Agent 直接调用（`SKILL.md` & `llms.txt`）
+
+除了给人用的浏览器界面，站点同时按两个开放标准暴露机器可读入口，任何 Coding Agent 零配置、零 API Key 即可调用：
+
+- **Agent Skill**：[`skills/contest-radar/SKILL.md`](skills/contest-radar/SKILL.md) 遵循 `agentskills/agentskills` 规范（YAML frontmatter `name: contest-radar` + 写清触发场景的 `description`）。正文指导 Agent 直接拉取公开快照 `https://2687386380-afk.github.io/contest-radar/data/snapshot.json`，完成三件事：查近期真实 Codeforces 赛程、按用户自己的课表重算冲突、按保研 / 美研科研 / 大厂就业三条路线推荐高含金量竞赛。
+- **站点导读**：[`static/llms.txt`](static/llms.txt) 遵循 `llmstxt.org` 规范（H1 + 引用块摘要 + H2 链接分区），由 `scripts/export_snapshot.py` 在导出快照时**同步原子生成**，包含站点简介、快照 JSON 入口、`SKILL.md` 入口、即将开始的真实赛程摘要与 23 项权威图谱分类索引；`static/index.html` 的 `<head>` 里带 `<link rel="alternate" type="text/markdown" href="./llms.txt">`。
+
+两条红线在机器入口上同样成立：只使用源站原始时间戳与官方入口，**绝不编造未公布的 DDL**；`llms.txt` 与快照都只含公开数据，**个人规划看板、自定义赛事、自定义数据源一律不写入**。
+
+Agent 侧最小调用：
+
+```bash
+curl -sS https://2687386380-afk.github.io/contest-radar/data/snapshot.json -o snapshot.json
+```
 
 ## 键盘快捷键
 
@@ -216,6 +231,7 @@ python -m unittest discover -s tests -v
 - 极端空赛程降级：源站返回空列表、全源失败、静态快照为空时前后端都安静降级
 - Tactical Paper / Night Ops Slate 对比度：两套主题的正文、控件与色块文字全部达到 WCAG AA 4.5:1
 - 快照导出脚本（注入 fetcher 模拟 Codeforces）、快照不含任何私人规划数据、源全挂时保留上一份快照
+- Agent-Native 双栖入口：`skills/contest-radar/SKILL.md` frontmatter 合规、`static/llms.txt` 结构与零虚构 DDL / 隐私隔离、`<link rel="alternate" type="text/markdown">` 契约
 - 陶土朱红内联 SVG Favicon 存在性、配色 / 描边校验，以及图标底色与页面主色 token 同源校验
 - 找队友海报契约：弹窗与 1080×1350 canvas、矩阵与规划卡片均有入口、表单不预设任何个人信息、海报色板与主题 token 同源
 - 静态托管降级契约：`./data/snapshot.json` 读取、个人规划落 `localStorage`、相对路径兜底
@@ -243,7 +259,10 @@ contest-radar/
 ├── docs/
 │   └── COMPETITIVE_AUDIT.md  # 竞品对标与真实痛点审计
 ├── scripts/
-│   └── export_snapshot.py  # 导出纯静态托管用的 static/data/snapshot.json
+│   └── export_snapshot.py  # 导出纯静态托管用的 static/data/snapshot.json 与 static/llms.txt
+├── skills/
+│   └── contest-radar/
+│       └── SKILL.md  # agentskills 规范技能包，AI Agent 零配置调用入口
 ├── .github/
 │   └── workflows/
 │       └── update-contest-radar.yml  # 每 6 小时自动刷新快照
@@ -252,6 +271,7 @@ contest-radar/
 │   ├── style.css  # Tactical Paper / Night Ops Slate 双主题
 │   ├── core.js    # 纯逻辑：冲突时段计算 + RFC 5545 .ics 生成（无 DOM 依赖）
 │   ├── app.js
+│   ├── llms.txt   # llmstxt.org 规范站点导读，随快照同步原子生成
 │   └── data/
 │       └── snapshot.json  # GitHub Actions 自动生成，静态托管降级用
 ├── tests/
