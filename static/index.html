@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sun">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contest Radar · 计算机本科生高含金量竞赛情报与规划站</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%274%27%20y%3D%274%27%20width%3D%2756%27%20height%3D%2756%27%20rx%3D%2714%27%20fill%3D%27%23FF4D4F%27%20stroke%3D%27%2317130F%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M19%2016h26v12a13%2013%200%200%201-26%200z%27%20fill%3D%27%23FFE14D%27%20stroke%3D%27%2317130F%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M19%2019h-6a6%206%200%200%200%206%2010%27%20fill%3D%27none%27%20stroke%3D%27%2317130F%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M45%2019h6a6%206%200%200%201-6%2010%27%20fill%3D%27none%27%20stroke%3D%27%2317130F%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M28%2041h8l-1%206h-6z%27%20fill%3D%27%23FFE14D%27%20stroke%3D%27%2317130F%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%2F%3E%3Crect%20x%3D%2722%27%20y%3D%2747%27%20width%3D%2720%27%20height%3D%276%27%20rx%3D%272%27%20fill%3D%27%23FFE14D%27%20stroke%3D%27%2317130F%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M50%2010l1.6%203.6%203.6%201.6-3.6%201.6L50%2020.4l-1.6-3.6L44.8%2015l3.6-1.6z%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%2317130F%27%20stroke-width%3D%271.5%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">
+      <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect x="4" y="4" width="56" height="56" rx="14" fill="#FF4D4F" stroke="#17130F" stroke-width="2"/>
+        <path d="M19 16h26v12a13 13 0 0 1-26 0z" fill="#FFE14D" stroke="#17130F" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M19 19h-6a6 6 0 0 0 6 10" fill="none" stroke="#17130F" stroke-width="2" stroke-linecap="round"/>
+        <path d="M45 19h6a6 6 0 0 1-6 10" fill="none" stroke="#17130F" stroke-width="2" stroke-linecap="round"/>
+        <path d="M28 41h8l-1 6h-6z" fill="#FFE14D" stroke="#17130F" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="22" y="47" width="20" height="6" rx="2" fill="#FFE14D" stroke="#17130F" stroke-width="2"/>
+        <path d="M50 10l1.6 3.6 3.6 1.6-3.6 1.6L50 20.4l-1.6-3.6L44.8 15l3.6-1.6z" fill="#FFFFFF" stroke="#17130F" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <div class="brand-text">
+      <h1>Contest Radar</h1>
+      <p class="tagline">计算机本科生高含金量竞赛情报与规划站</p>
+    </div>
+  </div>
+  <div class="topbar-side">
+    <div id="sync-box" class="sync-box">
+      <span id="sync-last" class="sync-line">上次同步：尚未同步</span>
+      <span id="sync-next" class="sync-line">下次自动同步：—</span>
+    </div>
+    <button id="btn-help" class="btn btn-ghost" type="button">? 说明 &amp; 反馈</button>
+    <button id="btn-shortcuts" class="btn btn-ghost" type="button">快捷键 <kbd>?</kbd></button>
+    <button id="theme-toggle" class="btn btn-ghost" type="button">切换 Night Pop</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button id="tab-btn-roadmap" class="tab-btn tab-btn-hot is-active" type="button" role="tab" data-tab="roadmap">四年路线图<span class="tab-flag">NEW</span></button>
+  <button id="tab-btn-live" class="tab-btn" type="button" role="tab" data-tab="live">实时算法赛程</button>
+  <button id="tab-btn-matrix" class="tab-btn" type="button" role="tab" data-tab="matrix">高含金量矩阵</button>
+  <button id="tab-btn-plan" class="tab-btn" type="button" role="tab" data-tab="plan">我的参赛规划</button>
+  <button id="tab-btn-custom" class="tab-btn" type="button" role="tab" data-tab="custom">自定义赛事</button>
+</nav>
+
+<main class="main">
+
+  <section id="panel-roadmap" class="panel is-active" role="tabpanel">
+    <div class="panel-head">
+      <div>
+        <h2>大学四年三轨竞赛路线图</h2>
+        <p class="hint">按学年（9 月—次年 8 月）铺开三套目标路径。赛季窗口只给月份级周期规律，具体报名与截止时间一律以官网当年通知为准。</p>
+      </div>
+      <span id="roadmap-count" class="count">0</span>
+    </div>
+
+    <div id="roadmap-tracks" class="track-switch"></div>
+    <div id="roadmap-principle" class="principle-box"></div>
+    <div id="roadmap-legend" class="legend-row"></div>
+    <div id="roadmap-svg-wrap" class="roadmap-stage"></div>
+
+    <h3 class="sub">推荐节点 <span class="count">一键写入规划看板</span></h3>
+    <div id="roadmap-nodes" class="card-grid"></div>
+  </section>
+
+  <section id="panel-live" class="panel" role="tabpanel">
+    <div class="panel-head">
+      <div>
+        <h2>实时算法赛程</h2>
+        <p class="hint">数据来自 Codeforces 公开 API 与你自行添加的 RSS 源。时间全部取自源站原始时间戳，不做任何推测。</p>
+      </div>
+      <button id="btn-refresh-live" class="btn btn-primary" type="button">刷新赛程</button>
+    </div>
+
+    <div id="live-status" class="status-line">尚未加载</div>
+    <div id="live-sources" class="source-chips"></div>
+
+    <h3 class="sub">即将开始 <span id="live-upcoming-count" class="count">0</span></h3>
+    <div id="live-upcoming" class="card-grid"></div>
+
+    <h3 class="sub">近期已结束 <span id="live-recent-count" class="count">0</span></h3>
+    <div id="live-recent" class="card-grid"></div>
+
+    <h3 class="sub">待确认条目 <span id="live-undated-count" class="count">0</span></h3>
+    <p class="hint">RSS 源只提供发布时间，不提供开赛时间。这里不做任何推测，请点进来源确认后手动录入。</p>
+    <div id="live-undated" class="card-grid"></div>
+
+    <details class="fold">
+      <summary>数据源管理（可添加公开 RSS）</summary>
+      <p class="hint">Kaggle 等平台的竞赛列表接口需要 API Key，因此这里不预置任何需要鉴权的源。你可以把任意公开 RSS 地址加进来，单源失败不会影响其它源。</p>
+      <form id="source-form" class="form-row">
+        <label class="field">
+          <span>名称</span>
+          <input id="source-name" type="text" maxlength="80" placeholder="例如：某赛事官方 RSS">
+        </label>
+        <label class="field field-wide">
+          <span>RSS 地址</span>
+          <input id="source-url" type="url" maxlength="300" placeholder="公开 RSS 地址（需以 http 开头）">
+        </label>
+        <button class="btn btn-primary" type="submit">添加数据源</button>
+      </form>
+      <div id="source-list" class="stack"></div>
+    </details>
+  </section>
+
+  <section id="panel-matrix" class="panel" role="tabpanel">
+    <div class="panel-head">
+      <div>
+        <h2>高含金量竞赛矩阵</h2>
+        <p class="hint">只收录真实官方入口与客观周期规律。年度周期赛事一律标注「以官网当年通知为准」，本站不提供任何未经官方公布的报名截止时间。</p>
+      </div>
+      <span id="matrix-count" class="count">0</span>
+    </div>
+
+    <div class="filters">
+      <label class="field">
+        <span>大类</span>
+        <select id="filter-category"><option value="">全部</option></select>
+      </label>
+      <label class="field">
+        <span>适用年级</span>
+        <select id="filter-grade"><option value="">全部</option></select>
+      </label>
+      <label class="field">
+        <span>认可路径</span>
+        <select id="filter-recognition"><option value="">全部</option></select>
+      </label>
+      <label class="field">
+        <span>务实评价</span>
+        <select id="filter-verdict"><option value="">全部</option></select>
+      </label>
+      <label class="field">
+        <span>难度上限</span>
+        <select id="filter-difficulty"><option value="">不限</option></select>
+      </label>
+      <label class="field">
+        <span>投入上限</span>
+        <select id="filter-effort"><option value="">不限</option></select>
+      </label>
+      <label class="field field-wide">
+        <span>关键词</span>
+        <input id="filter-search" type="search" maxlength="60" placeholder="ICPC / 系统 / 建模 / 保研">
+      </label>
+      <button id="btn-reset-filters" class="btn btn-ghost" type="button">重置筛选</button>
+    </div>
+
+    <div id="matrix-list" class="card-grid"></div>
+  </section>
+
+  <section id="panel-plan" class="panel" role="tabpanel">
+    <div class="panel-head">
+      <div>
+        <h2>我的参赛规划看板</h2>
+        <p class="hint">全部数据保存在本机 SQLite。官方 DDL 需要你从官网复制真实日期后手动填写。</p>
+      </div>
+      <div class="panel-actions">
+        <span id="plan-count" class="count">0</span>
+        <button id="btn-export-md" class="btn btn-primary" type="button">导出 Notion Markdown</button>
+      </div>
+    </div>
+    <div id="plan-list" class="stack"></div>
+  </section>
+
+  <section id="panel-custom" class="panel" role="tabpanel">
+    <div class="panel-head">
+      <div>
+        <h2>手动录入自定义赛事</h2>
+        <p class="hint">学院群新发的比赛、某届黑客松、Kaggle 某个具体赛题，都可以录进来统一管理，并一键加入规划看板。</p>
+      </div>
+      <span id="custom-count" class="count">0</span>
+    </div>
+
+    <form id="custom-form" class="form-grid">
+      <label class="field">
+        <span>赛事名称 *</span>
+        <input id="custom-title" type="text" maxlength="120" required placeholder="例如：2027 春季校内黑客松">
+      </label>
+      <label class="field">
+        <span>所属大类</span>
+        <select id="custom-category"><option value="">未分类</option></select>
+      </label>
+      <label class="field">
+        <span>官方链接</span>
+        <input id="custom-url" type="url" maxlength="300" placeholder="官方网址（需以 http 开头）">
+      </label>
+      <label class="field">
+        <span>官方 DDL（手填真实日期）</span>
+        <input id="custom-deadline" type="text" maxlength="120" placeholder="例如：2027-03-15 23:59">
+      </label>
+      <label class="field">
+        <span>周期备注</span>
+        <input id="custom-cycle" type="text" maxlength="200" placeholder="例如：每学期一次">
+      </label>
+      <label class="field field-wide">
+        <span>备注</span>
+        <textarea id="custom-notes" rows="3" maxlength="500" placeholder="队友要求、赛制、奖金来源等"></textarea>
+      </label>
+      <button class="btn btn-primary" type="submit">录入赛事</button>
+    </form>
+
+    <div id="custom-list" class="stack"></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>数据真实性承诺：实时赛程只来自公开源原始数据；图谱只给官方入口与周期规律，不生成任何未公布的截止日期。</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div id="shortcuts-modal" class="modal" role="dialog" aria-modal="true"
+     aria-labelledby="shortcuts-title" hidden>
+  <div id="shortcuts-backdrop" class="modal-backdrop"></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h2 id="shortcuts-title">键盘快捷键</h2>
+      <button id="btn-close-shortcuts" class="btn btn-ghost" type="button">关闭 <kbd>Esc</kbd></button>
+    </div>
+    <table class="shortcut-table">
+      <thead>
+        <tr><th scope="col">按键</th><th scope="col">作用</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><kbd>/</kbd></td><td>跳到「高含金量矩阵」并聚焦关键词搜索框</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>关闭本弹窗；弹窗未打开时清空全部筛选条件</td></tr>
+        <tr><td><kbd>?</kbd></td><td>打开 / 关闭本快捷键说明</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div id="help-modal" class="modal" role="dialog" aria-modal="true"
+     aria-labelledby="help-title" hidden>
+  <div id="help-backdrop" class="modal-backdrop"></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h2 id="help-title">使用说明 &amp; 反馈</h2>
+      <button id="btn-close-help" class="btn btn-ghost" type="button">关闭 <kbd>Esc</kbd></button>
+    </div>
+    <div id="help-body" class="help-body"></div>
+  </div>
+</div>
+
+<div id="poster-modal" class="modal" role="dialog" aria-modal="true"
+     aria-labelledby="poster-title" hidden>
+  <div id="poster-backdrop" class="modal-backdrop"></div>
+  <div class="modal-panel modal-panel-wide">
+    <div class="modal-head">
+      <h2 id="poster-title">生成找队友卡</h2>
+      <button id="btn-poster-close" class="btn btn-ghost" type="button">关闭 <kbd>Esc</kbd></button>
+    </div>
+    <p class="hint">海报在本机浏览器用 canvas 实时渲染成 1080×1350 PNG，不上传任何信息。联系方式请自己填写占位符，本项目不会预设任何个人信息。</p>
+    <form id="poster-form" class="form-grid">
+      <label class="field field-wide">
+        <span>赛事</span>
+        <input id="poster-contest" type="text" maxlength="120" readonly>
+      </label>
+      <label class="field field-wide">
+        <span>目标方向 / 分工缺口 *</span>
+        <input id="poster-gap" type="text" maxlength="60" required placeholder="例如：找算法 / 前端 / 论文队友">
+      </label>
+      <label class="field">
+        <span>联系方式（占位符）</span>
+        <input id="poster-contact" type="text" maxlength="60" placeholder="例如：微信 / QQ，备注写院系">
+      </label>
+      <label class="field">
+        <span>期望年级或备注</span>
+        <input id="poster-note" type="text" maxlength="60" placeholder="例如：大二以上、每周可投入 10 小时">
+      </label>
+      <button class="btn btn-primary" type="submit">生成并下载 PNG</button>
+    </form>
+    <canvas id="poster-canvas" class="poster-canvas" width="1080" height="1350"></canvas>
+  </div>
+</div>
+
+<template id="svg-kit">
+  <svg><g></g><rect></rect><circle></circle><text></text><tspan></tspan><title></title></svg>
+</template>
+
+<script src="/static/app.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

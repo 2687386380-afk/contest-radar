@@ -1,0 +1,3463 @@
+{
+  "version": 1,
+  "generated_at": 1796980676,
+  "catalog": {
+    "categories": [
+      {
+        "key": "comprehensive",
+        "name": "综合科创类",
+        "desc": "综合学术/创业作品赛，保研综测权重高"
+      },
+      {
+        "key": "algo",
+        "name": "算法与编程类",
+        "desc": "硬核算法能力证明，大厂校招最认"
+      },
+      {
+        "key": "ai",
+        "name": "AI 与数据科学类",
+        "desc": "数据建模与工程落地，美研科研友好"
+      },
+      {
+        "key": "systems",
+        "name": "系统底层与安全类",
+        "desc": "Systems / ML Infra / 安全方向的主战场"
+      },
+      {
+        "key": "math",
+        "name": "数理建模类",
+        "desc": "数学基本功与建模写作，性价比高的国奖来源"
+      }
+    ],
+    "grades": [
+      "大一可冲",
+      "建议大二",
+      "建议大三大四"
+    ],
+    "recognition": [
+      "大厂校招",
+      "美研科研",
+      "国内保研",
+      "硬核工程"
+    ],
+    "verdicts": [
+      "强烈建议",
+      "限时参与",
+      "入门热身"
+    ],
+    "directions": [
+      "算法",
+      "系统底层",
+      "AI/ML",
+      "数理建模",
+      "科创综合"
+    ],
+    "conflict_window": "周六 10:00–18:00",
+    "entries": [
+      {
+        "id": "tiaozhanbei-da",
+        "name": "“挑战杯”全国大学生课外学术科技作品竞赛（大挑）",
+        "short_name": "大挑",
+        "category": "comprehensive",
+        "official_url": "https://www.tiaozhanbei.net/",
+        "notice_url": "https://www.tiaozhanbei.net/",
+        "cycle": "每两年一届，逢奇数年办全国赛；校赛常在赛前一年秋季启动。常规周期（以官网当年通知为准）",
+        "grades": [
+          "大一可冲",
+          "建议大二"
+        ],
+        "recognition": [
+          "国内保研",
+          "美研科研"
+        ],
+        "directions": [
+          "科创综合",
+          "AI/ML",
+          "系统底层"
+        ],
+        "verdict": "强烈建议",
+        "difficulty": 5,
+        "effort": 5,
+        "summary": "偏学术/工程作品，需要长期打磨与导师支持。大一先跟师兄师姐做子模块攒经验，独立主创建议大二起。"
+      },
+      {
+        "id": "tiaozhanbei-xiao",
+        "name": "“挑战杯”中国大学生创业计划竞赛（小挑）",
+        "short_name": "小挑",
+        "category": "comprehensive",
+        "official_url": "https://www.tiaozhanbei.net/",
+        "notice_url": "https://www.tiaozhanbei.net/",
+        "cycle": "每两年一届，逢偶数年办全国赛，与大挑交叉轮流。常规周期（以官网当年通知为准）",
+        "grades": [
+          "建议大二",
+          "建议大三大四"
+        ],
+        "recognition": [
+          "国内保研",
+          "大厂校招"
+        ],
+        "directions": [
+          "科创综合"
+        ],
+        "verdict": "限时参与",
+        "difficulty": 4,
+        "effort": 5,
+        "summary": "商业计划书 + 路演，周期长、组队杂。已有可落地产品才值得冲，否则优先把精力给大挑或硬核技术赛。"
+      },
+      {
+        "id": "cicsic",
+        "name": "中国国际大学生创新大赛（原“互联网+”）",
+        "short_name": "创新大赛",
+        "category": "comprehensive",
+        "official_url": "https://cy.ncss.cn/",
+        "notice_url": "https://cy.ncss.cn/",
+        "cycle": "每年一届，常规 4—10 月推进：校赛/省赛在夏秋，全国总决赛多在 10—11 月。常规周期（以官网当年通知为准）",
+        "grades": [
+          "建议大二",
+          "建议大三大四"
+        ],
+        "recognition": [
+          "国内保研",
+          "大厂校招"
+        ],
+        "directions": [
+          "科创综合",
+          "AI/ML"
+        ],
+        "verdict": "限时参与",
+        "difficulty": 4,
+        "effort": 5,
+        "summary": "覆盖面最大的双创赛事。CS 团队的关键是把技术项目讲成商业故事，保研/综测加分明确但占用整学期。"
+      },
+      {
+        "id": "dachuang",
+        "name": "大学生创新创业训练计划（大创）",
+        "short_name": "大创",
+        "category": "comprehensive",
+        "official_url": "https://cy.ncss.cn/",
+        "notice_url": "https://cy.ncss.cn/",
+        "cycle": "每年申报一次，常规春季立项、秋季结题；各校时间差异大，以本校教务/大创系统当年通知为准。",
+        "grades": [
+          "大一可冲",
+          "建议大二"
+        ],
+        "recognition": [
+          "国内保研",
+          "美研科研",
+          "硬核工程"
+        ],
+        "directions": [
+          "科创综合",
+          "AI/ML",
+          "系统底层"
+        ],
+        "verdict": "强烈建议",
+        "difficulty": 3,
+        "effort": 4,
+        "summary": "大一最容易拿到科研训练入场券的正规渠道：有立项经费、有导师绑定，产出可转论文、软著或竞赛作品。"
+      },
+      {
+        "id": "icpc",
+        "name": "ICPC 国际大学生程序设计竞赛",
+        "short_name": "ICPC",
+        "category": "algo",
+        "official_url": "https://icpc.global/",
+        "notice_url": "https://icpc.pku.edu.cn/",
+        "links": [
+          {
+            "label": "ICPC 全球官网",
+            "url": "https://icpc.global/"
+          },
+          {
+            "label": "亚洲区中国区官网",
+            "url": "https://icpc.pku.edu.cn/"
+          }
+        ],
+        "cycle": "每年一届：网络赛 8—9 月 → 亚洲区域赛 9 月底—11 月 → EC Final 12 月 → World Finals 次年 4—6 月。常规周期（以官网当年通知为准）",
+        "grades": [
+          "大一可冲",
+          "建议大二",
+          "建议大三大四"
+        ],
+        "recognition": [
+          "大厂校招",
+          "国内保研",
+          "硬核工程"
+        ],
+        "directions": [
+          "算法"
+        ],
+        "verdict": "强烈建议",
+        "difficulty": 5,
+        "effort": 5,
+        "summary": "算法竞赛天花板，3 人 1 机 5 小时。大一先打网络赛/校赛找队友，区域赛拿牌才是简历上的硬通货。"
+      },
+      {
+        "id": "ccpc",
+        "name": "CCPC 中国大学生程序设计竞赛",
+        "short_name": "CCPC",
+        "category": "algo",
+        "official_url": "https://ccpc.io/",
+        "notice_url": "https://ccpc.io/",
+        "cycle": "每年一届：网络赛与区域赛多在 9—12 月，国赛（CCPC Final）常在 12 月前后。常规周期（以官网当年通知为准）",
+        "grades": [
+          "大一可冲",
+          "建议大二",
+          "建议大三大四"
+        ],
+        "recognition": [
+          "大厂校招",
+          "国内保研"
+        ],
+        "directions": [
+          "算法"
+        ],
+        "verdict": "强烈建议",
+        "difficulty": 5,
+        "effort": 4,
+        "summary": "赛制与 ICPC 同源，名额比 ICPC 更友好，是国内校招与保研面试最常被追问的硬牌之一。"
+      },
+      {
+        "id": "csp",
+        "name": "CCF CSP 软件能力认证",
+        "short_name": "CSP",
+        "category": "algo",
+        "official_url": "https://cspro.org/",
+        "notice_url": "https://cspro.org/",
+        "cycle": "每年约 3—5 次（近年多见于 5/6/9/12 月前后），以官网当期报名通知为准。",
+        "grades": [
+          "大一可冲",
+          "建议大二"
+        ],
+        "recognition": [
+          "大厂校招",
+          "国内保研"
+        ],
+        "directions": [
+          "算法"
+        ],
+        "verdict": "强烈建议",
+        "difficulty": 3,
+        "effort": 2,
+        "summary": "5 题 4 小时上机、满分 500。保研机试、考研复试、大厂笔试都认，是性价比极高的能力证明，建议大一暑假后首考。"
+      },
+      {
+        "id": "gplt",
+        "name": "中国高校计算机大赛 · 团体程序设计天梯赛（GPLT）",
+        "short_name": "天梯赛",
+        "category": "algo",
+        "official_url": "https://gplt.patest.cn/",
+        "notice_url": "https://gplt.patest.cn/regulation",
+        "links": [
+          {
+            "label": "竞赛规程",
+            "url": "https://gplt.patest.cn/regulation"
+          },
+          {
+            "label": "拼题 A 练习集",
+            "url": "https://pintia.cn/"
+          }
+        ],
+        "cycle": "每年一届，常规春季（3—4 月）由各校组织选拔与参赛。常规周期（以官网当年通知为准）",
+        "grades": [
+          "大一可冲"
+        ],
+        "recognition": [
+          "国内保研"
+        ],
+        "directions": [
+          "算法"
+        ],
+        "verdict": "限时参与",
+        "difficulty": 2,
+        "effort": 2,
+        "summary": "团体赛、重基础与协作，适合大一练手和建立校队归属。含金量低于 ICPC/CSP，别当主战场。"
+      },
+      {
+        "id": "lanqiao",
+        "name": "蓝桥杯全国软件和信息技术专业人才大赛",
+        "short_name": "蓝桥杯",
+        "category": "algo",
+        "official_url": "https://dasai.lanqiao.cn/",
+        "notice_url": "https://dasai.lanqiao.cn/",
+        "cycle": "每年一届：省赛多在 4 月，国赛多在 5—6 月。常规周期（以官网当年通知为准）",
+        "grades": [
+          "大一可冲"
+        ],
+        "recognition": [
+          "国内保研"
+        ],
+        "directions": [
+          "算法"
+        ],
+        "verdict": "入门热身",
+        "difficulty": 2,
+        "effort": 2,
+        "summary": "入门热身，高阶应转 ICPC/CSP。获奖面宽但区分度低，简历加成有限，体验一次即可。"
+      },
+      {
+        "id": "kaggle",
+        "name": "Kaggle Competitions",
+        "short_name": "Kaggle",
+        "category": "ai",
+        "official_url": "https://www.kaggle.com/competitions",
+        "notice_url": "https://www.kaggle.com/competitions",
+        "cycle": "全年滚动上新；Featured / Research / Playground 三类并行，具体赛题截止时间以各赛题页为准。",
+        "grades": [
+          "大一可冲",
+          "建议大二",
+          "建议大三大四"
+        ],
+        "recognition": [
+          "美研科研",
+          "大厂校招"
+        ],
+        "directions": [
+          "AI/ML"
+        ],
+        "verdict": "强烈建议",
+        "difficulty": 4,
+        "effort": 4,
+        "summary": "Featured（有奖金与正式榜单）≈ 硬通货；Research 学术导向、常与顶会合作，最适合美研；Playground 纯练手，别写进简历。"
+      },
+      {
+        "id": "tianchi",
+        "name": "阿里云天池竞赛",
+        "short_name": "天池",
+        "category": "ai",
+        "official_url": "https://tianchi.aliyun.com/competition",
+        "notice_url": "https://tianchi.aliyun.com/competition",
+        "cycle": "全年滚动上新，具体赛题截止时间以赛题页为准。",
+        "grades": [
+          "大一可冲",
+          "建议大二",
+          "建议大三大四"
+        ],
+        "recognition": [
+          "大厂校招",
+          "硬核工程"
+        ],
+        "directions": [
+          "AI/ML"
+        ],
+        "verdict": "限时参与",
+        "difficulty": 3,
+        "effort": 4,
+        "summary": "真实业务数据 + 中文生态，适合做工程化项目背书。按赛题价值挑一到两个打透，别贪多。"
+      },
+      {
+        "id": "datafountain",
+        "name": "DataFountain 数据科学竞赛平台",
+        "short_name": "DataFountain",
+        "category": "ai",
+        "official_url": "https://www.datafountain.cn/",
+        "notice_url": "https://www.datafountain.cn/",
+        "cycle": "全年滚动上新（常年承接 CCF 大数据与计算智能大赛等赛事），具体以赛题页为准。",
+        "grades": [
+          "建议大二",
+          "建议大三大四"
+        ],
+        "recognition": [
+          "国内保研",
+          "大厂校招"
+        ],
+        "directions": [
+          "AI/ML"
+        ],
+        "verdict": "限时参与",
+        "difficulty": 3,
+        "effort": 3,
+        "summary": "国内数据科学赛事主阵地，CCF BDCI 等国家级赛题在此托管，适合保研加分与项目背书。"
+      },
+      {
+        "id": "neurips-comp",
+        "name": "NeurIPS Competition Track",
+        "short_name": "NeurIPS 竞赛",
+        "category": "ai",
+        "official_url": "https://neurips.cc/",
+        "notice_url": "https://neurips.cc/",
+        "cycle": "每年一届：竞赛征集多在上半年，赛题多在夏秋开赛，会议在 12 月前后。常规周期（以官网当年通知为准）",
+        "grades": [
+          "建议大二",
+          "建议大三大四"
+        ],
+        "recognition": [
+          "美研科研"
+        ],
+        "directions": [
+          "AI/ML"
+        ],
+        "verdict": "强烈建议",
+        "difficulty": 5,
+        "effort": 5,
+        "summary": "顶会竞赛赛道，获奖方案常被邀请写 workshop 论文。美研/科研导向首选，但要投入整季算力与时间。"
+      },
+      {
+        "id": "icml-comp",
+        "name": "ICML Workshop Competitions",
+        "short_name": "ICML 竞赛",
+        "category": "ai",
+        "official_url": "https://icml.cc/",
+        "notice_url": "https://icml.cc/",
+        "cycle": "每年一届：workshop 与竞赛多在春季公布、夏季开赛，会议在 7—8 月。常规周期（以官网当年通知为准）",
+        "grades": [
+          "建议大二",
+          "建议大三大四"
+        ],
+        "recognition": [
+          "美研科研"
+        ],
+        "directions": [
+          "AI/ML"
+        ],
+        "verdict": "限时参与",
+        "difficulty": 4,
+        "effort": 4,
+        "summary": "ICML 官方竞赛较少，主要以 workshop 挑战赛形式出现。关注当年官网征集，数量少但质量高。"
+      },
+      {
+        "id": "kdd-cup",
+        "name": "KDD Cup（ACM SIGKDD）",
+        "short_name": "KDD Cup",
+        "category": "ai",
+        "official_url": "https://kdd.org/kdd-cup",
+        "notice_url": "https://kdd.org/kdd-cup",
+        "cycle": "每年一届，赛题多在春季公布、夏季收官，与 KDD 会议同期。常规周期（以官网当年通知为准）",
+        "grades": [
+          "建议大二",
+          "建议大三大四"
+        ],
+        "recognition": [
+          "美研科研",
+          "大厂校招"
+        ],
+        "directions": [
+          "AI/ML"
+        ],
+        "verdict": "强烈建议",
+        "difficulty": 5,
+        "effort": 5,
+        "summary": "数据挖掘界“世界杯”，与顶会同期。拿到名次可直接写进论文与简历，团队需同时具备工程与建模能力。"
+      },
+      {
+        "id": "csc-os",
+        "name": "全国大学生计算机系统能力大赛 · 操作系统设计赛",
+        "short_name": "OS 设计赛",
+        "category": "systems",
+        "official_url": "https://os.educg.net/",
+        "notice_url": "https://cscc.educg.net/",
+        "links": [
+          {
+            "label": "大赛总站",
+            "url": "https://cscc.educg.net/"
+          },
+          {
+            "label": "操作系统赛",
+            "url": "https://os.educg.net/"
+          }
+        ],
+        "cycle": "每年一届：报名多在 3—5 月，决赛多在 8—9 月。常规周期（以官网当年通知为准）",
+        "grades": [
+          "建议大二",
+          "建议大三大四"
+        ],
+        "recognition": [
+          "硬核工程",
+          "国内保研",
+          "美研科研"
+        ],
+        "directions": [
+          "系统底层"
+        ],
+        "verdict": "强烈建议",
+        "difficulty": 5,
+        "effort": 5,
+        "summary": "Systems / ML Infra 方向最对口的国赛。内核实现与功能挑战赛道直接产出可展示的系统工程能力。"
+      },
+      {
+        "id": "csc-compiler",
+        "name": "全国大学生计算机系统能力大赛 · 编译系统设计赛",
+        "short_name": "编译系统赛",
+        "category": "systems",
+        "official_url": "https://compiler.educg.net/",
+        "notice_url": "https://cscc.educg.net/",
+        "links": [
+          {
+            "label": "大赛总站",
+            "url": "https://cscc.educg.net/"
+          },
+          {
+            "label": "编译系统赛",
+            "url": "https://compiler.educg.net/"
+          }
+        ],
+        "cycle": "每年一届：多在 4 月启动、9—10 月收官。常规周期（以官网当年通知为准）",
+        "grades": [
+          "建议大二",
+          "建议大三大四"
+        ],
+        "recognition": [
+          "硬核工程",
+          "国内保研",
+          "美研科研"
+        ],
+        "directions": [
+          "系统底层"
+        ],
+        "verdict": "强烈建议",
+        "difficulty": 5,
+        "effort": 5,
+        "summary": "编译器赛道，与系统能力大赛同源。难度高但对 PL / 系统方向是不可替代的硬核背书。"
+      },
+      {
+        "id": "csc-db",
+        "name": "全国大学生计算机系统能力大赛 · 数据库管理系统设计赛",
+        "short_name": "数据库系统赛",
+        "category": "systems",
+        "official_url": "https://db.educg.net/",
+        "notice_url": "https://cscc.educg.net/",
+        "links": [
+          {
+            "label": "大赛总站",
+            "url": "https://cscc.educg.net/"
+          },
+          {
+            "label": "数据库系统赛",
+            "url": "https://db.educg.net/"
+          }
+        ],
+        "cycle": "每年一届：多在 4 月启动、7—9 月收官。常规周期（以官网当年通知为准）",
+        "grades": [
+          "建议大二",
+          "建议大三大四"
+        ],
+        "recognition": [
+          "硬核工程",
+          "国内保研",
+          "大厂校招"
+        ],
+        "directions": [
+          "系统底层"
+        ],
+        "verdict": "强烈建议",
+        "difficulty": 5,
+        "effort": 5,
+        "summary": "数据库内核赛道，最贴近大厂基础架构岗。想走存储 / 引擎方向的同学优先考虑。"
+      },
+      {
+        "id": "csc-cpu",
+        "name": "全国大学生计算机系统能力大赛 · CPU 设计赛（龙芯杯）",
+        "short_name": "龙芯杯",
+        "category": "systems",
+        "official_url": "https://cpu.xtnl.org.cn/",
+        "notice_url": "https://cscc.educg.net/",
+        "links": [
+          {
+            "label": "大赛总站",
+            "url": "https://cscc.educg.net/"
+          },
+          {
+            "label": "CPU 设计赛",
+            "url": "https://cpu.xtnl.org.cn/"
+          }
+        ],
+        "cycle": "每年一届：报名多在 3—6 月，决赛多在 8 月。常规周期（以官网当年通知为准）",
+        "grades": [
+          "建议大二",
+          "建议大三大四"
+        ],
+        "recognition": [
+          "硬核工程",
+          "国内保研"
+        ],
+        "directions": [
+          "系统底层"
+        ],
+        "verdict": "限时参与",
+        "difficulty": 5,
+        "effort": 5,
+        "summary": "体系结构方向最硬的赛道，需要数字电路与 Verilog 基础。投入巨大，但对芯片方向不可替代。"
+      },
+      {
+        "id": "ciscn",
+        "name": "全国大学生信息安全竞赛",
+        "short_name": "信安赛",
+        "category": "systems",
+        "official_url": "http://www.ciscn.cn/",
+        "notice_url": "http://www.ciscn.cn/",
+        "cycle": "每年一届：作品赛报名多在 4—6 月、决赛多在 7—8 月；创新实践能力赛另有独立赛程。常规周期（以官网当年通知为准）",
+        "grades": [
+          "建议大二",
+          "建议大三大四"
+        ],
+        "recognition": [
+          "国内保研",
+          "硬核工程",
+          "大厂校招"
+        ],
+        "directions": [
+          "系统底层"
+        ],
+        "verdict": "强烈建议",
+        "difficulty": 4,
+        "effort": 4,
+        "summary": "分作品赛与创新实践能力赛两条线。安全方向国内第一梯队赛事，CTF 队伍可直接打实践能力赛。"
+      },
+      {
+        "id": "cumcm",
+        "name": "全国大学生数学建模竞赛（CUMCM）",
+        "short_name": "国赛数模",
+        "category": "math",
+        "official_url": "https://www.mcm.edu.cn/",
+        "notice_url": "https://www.mcm.edu.cn/",
+        "links": [
+          {
+            "label": "竞赛官网",
+            "url": "https://www.mcm.edu.cn/"
+          },
+          {
+            "label": "报名管理系统",
+            "url": "https://cumcm.cnki.net"
+          }
+        ],
+        "cycle": "每年一届，固定 9 月（多为 9 月第二个周四 18:00 起连续 72 小时）；报名经学校教务统一报赛区。常规周期（以官网当年通知为准）",
+        "grades": [
+          "大一可冲",
+          "建议大二"
+        ],
+        "recognition": [
+          "国内保研",
+          "美研科研"
+        ],
+        "directions": [
+          "数理建模",
+          "AI/ML"
+        ],
+        "verdict": "强烈建议",
+        "difficulty": 3,
+        "effort": 3,
+        "summary": "CS 同学最容易拿国家级奖的正规赛事：3 人 3 天，编程手是核心。大一可先当论文手或编程手打一次。"
+      },
+      {
+        "id": "mcm-icm",
+        "name": "美国大学生数学建模竞赛（MCM/ICM）",
+        "short_name": "美赛",
+        "category": "math",
+        "official_url": "https://www.contest.comap.org/undergraduate/contests/",
+        "notice_url": "https://www.contest.comap.org/undergraduate/contests/",
+        "links": [
+          {
+            "label": "COMAP 官方赛页",
+            "url": "https://www.contest.comap.org/undergraduate/contests/"
+          },
+          {
+            "label": "中文信息站",
+            "url": "https://mcmicm.org.cn/"
+          }
+        ],
+        "cycle": "每年一届，常规 1 月底—2 月初开赛，赛程约 96 小时。常规周期（以官网当年通知为准）",
+        "grades": [
+          "大一可冲",
+          "建议大二"
+        ],
+        "recognition": [
+          "美研科研",
+          "国内保研"
+        ],
+        "directions": [
+          "数理建模",
+          "AI/ML"
+        ],
+        "verdict": "强烈建议",
+        "difficulty": 3,
+        "effort": 4,
+        "summary": "全英文论文 + 4 天高强度，美研申请可写进 CV。报名涉及国际卡支付，建议走学校统一组织或可靠代报。"
+      },
+      {
+        "id": "cmc",
+        "name": "全国大学生数学竞赛（CMC）",
+        "short_name": "CMC",
+        "category": "math",
+        "official_url": "https://www.cmathc.org.cn/",
+        "notice_url": "https://www.cmathc.org.cn/",
+        "links": [
+          {
+            "label": "竞赛官网",
+            "url": "https://www.cmathc.org.cn/"
+          },
+          {
+            "label": "中国数学会",
+            "url": "https://www.cms.org.cn/"
+          }
+        ],
+        "cycle": "每年一届：初赛（赛区赛）多在 10 月底—11 月初，决赛在次年 3—4 月。常规周期（以官网当年通知为准）",
+        "grades": [
+          "建议大二",
+          "建议大三大四"
+        ],
+        "recognition": [
+          "国内保研",
+          "美研科研"
+        ],
+        "directions": [
+          "数理建模"
+        ],
+        "verdict": "限时参与",
+        "difficulty": 4,
+        "effort": 3,
+        "summary": "参赛对象为本科二年级及以上。纯数学基本功较量，对算法与 AI 方向是长线能力投资，大一先打牢高数线代。"
+      }
+    ]
+  },
+  "live": {
+    "generated_at": 1796980676,
+    "sources": [
+      {
+        "key": "codeforces",
+        "name": "Codeforces 公开 API",
+        "type": "codeforces",
+        "url": "https://codeforces.com/api/contest.list?gym=false",
+        "ok": true,
+        "error": null,
+        "upcoming_count": 4,
+        "recent_count": 8,
+        "undated_count": 0
+      }
+    ],
+    "upcoming": [
+      {
+        "key": "codeforces-2295",
+        "source": "codeforces",
+        "source_name": "Codeforces 公开 API",
+        "external_id": "2295",
+        "title": "Codeforces Round 1140 (Div. 3)",
+        "url": "https://codeforces.com/contest/2295",
+        "start_ts": 1796999700,
+        "duration_s": 8100,
+        "start_local": "2026-12-11 22:35",
+        "start_weekday": "周五",
+        "end_local": "2026-12-12 00:50",
+        "duration_text": "2 小时 15 分",
+        "countdown_s": 19024,
+        "countdown_text": "5 小时 17 分 04 秒",
+        "conflict": false,
+        "conflict_window": "周六 10:00–18:00",
+        "date_known": true,
+        "published_local": "",
+        "phase": "BEFORE"
+      },
+      {
+        "key": "codeforces-2296",
+        "source": "codeforces",
+        "source_name": "Codeforces 公开 API",
+        "external_id": "2296",
+        "title": "2026-2027 ICPC, NERC, Northern Eurasia Finals (Unrated, Online Mirror, ICPC Rules, Teams Preferred)",
+        "url": "https://codeforces.com/contest/2296",
+        "start_ts": 1797149100,
+        "duration_s": 18000,
+        "start_local": "2026-12-13 16:05",
+        "start_weekday": "周日",
+        "end_local": "2026-12-13 21:05",
+        "duration_text": "5 小时",
+        "countdown_s": 168424,
+        "countdown_text": "1 天 22 小时 47 分",
+        "conflict": false,
+        "conflict_window": "周六 10:00–18:00",
+        "date_known": true,
+        "published_local": "",
+        "phase": "BEFORE"
+      },
+      {
+        "key": "codeforces-2293",
+        "source": "codeforces",
+        "source_name": "Codeforces 公开 API",
+        "external_id": "2293",
+        "title": "Educational Codeforces Round 197 (Rated for Div. 2)",
+        "url": "https://codeforces.com/contest/2293",
+        "start_ts": 1797258900,
+        "duration_s": 7200,
+        "start_local": "2026-12-14 22:35",
+        "start_weekday": "周一",
+        "end_local": "2026-12-15 00:35",
+        "duration_text": "2 小时",
+        "countdown_s": 278224,
+        "countdown_text": "3 天 05 小时 17 分",
+        "conflict": false,
+        "conflict_window": "周六 10:00–18:00",
+        "date_known": true,
+        "published_local": "",
+        "phase": "BEFORE"
+      },
+      {
+        "key": "codeforces-2297",
+        "source": "codeforces",
+        "source_name": "Codeforces 公开 API",
+        "external_id": "2297",
+        "title": "Codeforces Round (Div. 2)",
+        "url": "https://codeforces.com/contest/2297",
+        "start_ts": 1797345300,
+        "duration_s": 7200,
+        "start_local": "2026-12-15 22:35",
+        "start_weekday": "周二",
+        "end_local": "2026-12-16 00:35",
+        "duration_text": "2 小时",
+        "countdown_s": 364624,
+        "countdown_text": "4 天 05 小时 17 分",
+        "conflict": false,
+        "conflict_window": "周六 10:00–18:00",
+        "date_known": true,
+        "published_local": "",
+        "phase": "BEFORE"
+      }
+    ],
+    "recent": [
+      {
+        "key": "codeforces-2282",
+        "source": "codeforces",
+        "source_name": "Codeforces 公开 API",
+        "external_id": "2282",
+        "title": "Kotlin Heroes: Episode 15",
+        "url": "https://codeforces.com/contest/2282",
+        "start_ts": 1796740500,
+        "duration_s": 9000,
+        "start_local": "2026-12-08 22:35",
+        "start_weekday": "周二",
+        "end_local": "2026-12-09 01:05",
+        "duration_text": "2 小时 30 分",
+        "countdown_s": -240176,
+        "countdown_text": "已开赛",
+        "conflict": false,
+        "conflict_window": "周六 10:00–18:00",
+        "date_known": true,
+        "published_local": "",
+        "phase": "FINISHED"
+      },
+      {
+        "key": "codeforces-2294",
+        "source": "codeforces",
+        "source_name": "Codeforces 公开 API",
+        "external_id": "2294",
+        "title": "Codeforces Round 1139 (Div. 2)",
+        "url": "https://codeforces.com/contest/2294",
+        "start_ts": 1796481300,
+        "duration_s": 7200,
+        "start_local": "2026-12-05 22:35",
+        "start_weekday": "周六",
+        "end_local": "2026-12-06 00:35",
+        "duration_text": "2 小时",
+        "countdown_s": -499376,
+        "countdown_text": "已开赛",
+        "conflict": false,
+        "conflict_window": "周六 10:00–18:00",
+        "date_known": true,
+        "published_local": "",
+        "phase": "FINISHED"
+      },
+      {
+        "key": "codeforces-2286",
+        "source": "codeforces",
+        "source_name": "Codeforces 公开 API",
+        "external_id": "2286",
+        "title": "Kotlin Heroes: Practice 15",
+        "url": "https://codeforces.com/contest/2286",
+        "start_ts": 1796135400,
+        "duration_s": 604800,
+        "start_local": "2026-12-01 22:30",
+        "start_weekday": "周二",
+        "end_local": "2026-12-08 22:30",
+        "duration_text": "7 天",
+        "countdown_s": -845276,
+        "countdown_text": "已开赛",
+        "conflict": true,
+        "conflict_window": "周六 10:00–18:00",
+        "date_known": true,
+        "published_local": "",
+        "phase": "FINISHED"
+      },
+      {
+        "key": "codeforces-2292",
+        "source": "codeforces",
+        "source_name": "Codeforces 公开 API",
+        "external_id": "2292",
+        "title": "Codeforces Round 1138 (Div. 3)",
+        "url": "https://codeforces.com/contest/2292",
+        "start_ts": 1795790100,
+        "duration_s": 8100,
+        "start_local": "2026-11-27 22:35",
+        "start_weekday": "周五",
+        "end_local": "2026-11-28 00:50",
+        "duration_text": "2 小时 15 分",
+        "countdown_s": -1190576,
+        "countdown_text": "已开赛",
+        "conflict": false,
+        "conflict_window": "周六 10:00–18:00",
+        "date_known": true,
+        "published_local": "",
+        "phase": "FINISHED"
+      },
+      {
+        "key": "codeforces-2289",
+        "source": "codeforces",
+        "source_name": "Codeforces 公开 API",
+        "external_id": "2289",
+        "title": "Codeforces Round 1137 (Div. 2)",
+        "url": "https://codeforces.com/contest/2289",
+        "start_ts": 1795338300,
+        "duration_s": 7200,
+        "start_local": "2026-11-22 17:05",
+        "start_weekday": "周日",
+        "end_local": "2026-11-22 19:05",
+        "duration_text": "2 小时",
+        "countdown_s": -1642376,
+        "countdown_text": "已开赛",
+        "conflict": false,
+        "conflict_window": "周六 10:00–18:00",
+        "date_known": true,
+        "published_local": "",
+        "phase": "FINISHED"
+      },
+      {
+        "key": "codeforces-2287",
+        "source": "codeforces",
+        "source_name": "Codeforces 公开 API",
+        "external_id": "2287",
+        "title": "Codeforces Round 1136 (Div. 1)",
+        "url": "https://codeforces.com/contest/2287",
+        "start_ts": 1795271700,
+        "duration_s": 7200,
+        "start_local": "2026-11-21 22:35",
+        "start_weekday": "周六",
+        "end_local": "2026-11-22 00:35",
+        "duration_text": "2 小时",
+        "countdown_s": -1708976,
+        "countdown_text": "已开赛",
+        "conflict": false,
+        "conflict_window": "周六 10:00–18:00",
+        "date_known": true,
+        "published_local": "",
+        "phase": "FINISHED"
+      },
+      {
+        "key": "codeforces-2288",
+        "source": "codeforces",
+        "source_name": "Codeforces 公开 API",
+        "external_id": "2288",
+        "title": "Codeforces Round 1136 (Div. 2)",
+        "url": "https://codeforces.com/contest/2288",
+        "start_ts": 1795271700,
+        "duration_s": 7200,
+        "start_local": "2026-11-21 22:35",
+        "start_weekday": "周六",
+        "end_local": "2026-11-22 00:35",
+        "duration_text": "2 小时",
+        "countdown_s": -1708976,
+        "countdown_text": "已开赛",
+        "conflict": false,
+        "conflict_window": "周六 10:00–18:00",
+        "date_known": true,
+        "published_local": "",
+        "phase": "FINISHED"
+      },
+      {
+        "key": "codeforces-2285",
+        "source": "codeforces",
+        "source_name": "Codeforces 公开 API",
+        "external_id": "2285",
+        "title": "Codeforces Round 1135 (Div. 2)",
+        "url": "https://codeforces.com/contest/2285",
+        "start_ts": 1794753300,
+        "duration_s": 7200,
+        "start_local": "2026-11-15 22:35",
+        "start_weekday": "周日",
+        "end_local": "2026-11-16 00:35",
+        "duration_text": "2 小时",
+        "countdown_s": -2227376,
+        "countdown_text": "已开赛",
+        "conflict": false,
+        "conflict_window": "周六 10:00–18:00",
+        "date_known": true,
+        "published_local": "",
+        "phase": "FINISHED"
+      }
+    ],
+    "undated": [],
+    "errors": [],
+    "cached": false
+  },
+  "roadmap": {
+    "month_order": [
+      9,
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "years": [
+      {
+        "key": "y1",
+        "label": "大一",
+        "span": "2026–2027",
+        "start_year": 2026
+      },
+      {
+        "key": "y2",
+        "label": "大二",
+        "span": "2027–2028",
+        "start_year": 2027
+      },
+      {
+        "key": "y3",
+        "label": "大三",
+        "span": "2028–2029",
+        "start_year": 2028
+      },
+      {
+        "key": "y4",
+        "label": "大四",
+        "span": "2029–2030",
+        "start_year": 2029
+      }
+    ],
+    "roles": [
+      "核心",
+      "加分",
+      "练手",
+      "主线"
+    ],
+    "cycle_hint": "以官网当年通知为准",
+    "tracks": [
+      {
+        "key": "research",
+        "name": "美研 / 读博科研轨",
+        "badge": "科研主线",
+        "accent": "violet",
+        "goal": "大一打牢算法与数模基础 → 大二把系统能力与大创做出成果 → 大三冲刺科研论文与海外暑研 → 大四完成申请。",
+        "principle": "竞赛是科研的加分项，不是科研的替代品：招生委员会看的是论文、暑研与推荐信，竞赛只用来证明你的执行力、建模与工程底子。",
+        "years": [
+          {
+            "key": "y1",
+            "label": "大一",
+            "span": "2026–2027",
+            "start_year": 2026,
+            "focus": "打牢算法与数模基础，拿到科研训练入场券",
+            "windows": [
+              {
+                "label": "CSP 认证窗口",
+                "spans": [
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    9,
+                    9
+                  ],
+                  [
+                    12,
+                    12
+                  ]
+                ],
+                "note": "每年约 3—5 次，以官网当年通知为准"
+              },
+              {
+                "label": "CUMCM 赛期",
+                "spans": [
+                  [
+                    9,
+                    9
+                  ]
+                ],
+                "note": "常规 9 月，以官网当年通知为准"
+              },
+              {
+                "label": "大创立项申报",
+                "spans": [
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                "note": "多在春季，以官网当年通知为准"
+              }
+            ],
+            "pitfalls": [
+              {
+                "label": "期末考试周",
+                "spans": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    6,
+                    6
+                  ]
+                ],
+                "note": "多在 1 月与 6 月下旬，以本校教务通知为准"
+              },
+              {
+                "label": "大创立项材料期",
+                "spans": [
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                "note": "与期末、竞赛冲刺容易撞车，先把导师和题目定下来"
+              }
+            ],
+            "nodes": [
+              {
+                "id": "research-y1-cumcm",
+                "contest_id": "cumcm",
+                "title": "全国大学生数学建模竞赛（CUMCM）",
+                "short": "国赛数模",
+                "role": "核心",
+                "spans": [
+                  [
+                    9,
+                    9
+                  ]
+                ],
+                "window_text": "9 月",
+                "target_year": 2026,
+                "why": "3 人 3 天，编程手是核心。大一先当论文手或编程手跑通一次全流程。",
+                "caution": "数模训练的是建模与写作，它不等于科研。",
+                "category": "math",
+                "cycle": "每年一届，固定 9 月（多为 9 月第二个周四 18:00 起连续 72 小时）；报名经学校教务统一报赛区。常规周期（以官网当年通知为准）",
+                "official_url": "https://www.mcm.edu.cn/",
+                "plan_payload": {
+                  "contest_key": "cumcm",
+                  "title": "全国大学生数学建模竞赛（CUMCM）",
+                  "category": "math",
+                  "status": "观望",
+                  "target_year": 2026,
+                  "teammates": "",
+                  "notes": "路线图 · 美研 / 读博科研轨 · 大一：3 人 3 天，编程手是核心。大一先当论文手或编程手跑通一次全流程。（提醒：数模训练的是建模与写作，它不等于科研。）",
+                  "deadline": "",
+                  "official_url": "https://www.mcm.edu.cn/"
+                }
+              },
+              {
+                "id": "research-y1-csp",
+                "contest_id": "csp",
+                "title": "CCF CSP 软件能力认证",
+                "short": "CSP",
+                "role": "加分",
+                "spans": [
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    9,
+                    9
+                  ],
+                  [
+                    12,
+                    12
+                  ]
+                ],
+                "window_text": "5—6 月、9 月、12 月",
+                "target_year": 2026,
+                "why": "5 题 4 小时上机，是算法底子的客观体检报告，科研面试也会问。",
+                "caution": "",
+                "category": "algo",
+                "cycle": "每年约 3—5 次（近年多见于 5/6/9/12 月前后），以官网当期报名通知为准。",
+                "official_url": "https://cspro.org/",
+                "plan_payload": {
+                  "contest_key": "csp",
+                  "title": "CCF CSP 软件能力认证",
+                  "category": "algo",
+                  "status": "观望",
+                  "target_year": 2026,
+                  "teammates": "",
+                  "notes": "路线图 · 美研 / 读博科研轨 · 大一：5 题 4 小时上机，是算法底子的客观体检报告，科研面试也会问。",
+                  "deadline": "",
+                  "official_url": "https://cspro.org/"
+                }
+              },
+              {
+                "id": "research-y1-dachuang",
+                "contest_id": "dachuang",
+                "title": "大学生创新创业训练计划（大创）",
+                "short": "大创",
+                "role": "核心",
+                "spans": [
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                "window_text": "3—4 月",
+                "target_year": 2027,
+                "why": "大一最容易拿到的科研训练入场券：有立项经费、有导师绑定。",
+                "caution": "立项只是开始，中期检查与结题才是产出节点。",
+                "category": "comprehensive",
+                "cycle": "每年申报一次，常规春季立项、秋季结题；各校时间差异大，以本校教务/大创系统当年通知为准。",
+                "official_url": "https://cy.ncss.cn/",
+                "plan_payload": {
+                  "contest_key": "dachuang",
+                  "title": "大学生创新创业训练计划（大创）",
+                  "category": "comprehensive",
+                  "status": "观望",
+                  "target_year": 2027,
+                  "teammates": "",
+                  "notes": "路线图 · 美研 / 读博科研轨 · 大一：大一最容易拿到的科研训练入场券：有立项经费、有导师绑定。（提醒：立项只是开始，中期检查与结题才是产出节点。）",
+                  "deadline": "",
+                  "official_url": "https://cy.ncss.cn/"
+                }
+              }
+            ]
+          },
+          {
+            "key": "y2",
+            "label": "大二",
+            "span": "2027–2028",
+            "start_year": 2027,
+            "focus": "系统能力大赛、大创成果沉淀、Kaggle 与顶会 Workshop",
+            "windows": [
+              {
+                "label": "系统能力大赛",
+                "spans": [
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    8,
+                    8
+                  ]
+                ],
+                "note": "报名多在 3—5 月、决赛多在 8—9 月，以官网当年通知为准"
+              },
+              {
+                "label": "顶会竞赛赛道",
+                "spans": [
+                  [
+                    4,
+                    8
+                  ]
+                ],
+                "note": "春季公布、夏季开赛，以官网当年通知为准"
+              },
+              {
+                "label": "Kaggle 赛题滚动",
+                "spans": [
+                  [
+                    9,
+                    12
+                  ],
+                  [
+                    1,
+                    8
+                  ]
+                ],
+                "note": "全年上新，具体截止时间以各赛题页为准"
+              }
+            ],
+            "pitfalls": [
+              {
+                "label": "期末考试周",
+                "spans": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    6,
+                    6
+                  ]
+                ],
+                "note": "多在 1 月与 6 月下旬，以本校教务通知为准"
+              },
+              {
+                "label": "大创中期检查",
+                "spans": [
+                  [
+                    10,
+                    11
+                  ]
+                ],
+                "note": "多在秋季学期中，以本校大创系统通知为准"
+              },
+              {
+                "label": "托福 / 雅思备考",
+                "spans": [
+                  [
+                    4,
+                    6
+                  ]
+                ],
+                "note": "首考窗口建议避开竞赛冲刺期，以官方考试安排为准"
+              }
+            ],
+            "nodes": [
+              {
+                "id": "research-y2-csc-os",
+                "contest_id": "csc-os",
+                "title": "全国大学生计算机系统能力大赛 · 操作系统设计赛",
+                "short": "OS 设计赛",
+                "role": "核心",
+                "spans": [
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    8,
+                    8
+                  ]
+                ],
+                "window_text": "3—5 月、8 月",
+                "target_year": 2027,
+                "why": "Systems 方向最对口的国赛，内核实现直接产出可展示的系统工程能力。",
+                "caution": "",
+                "category": "systems",
+                "cycle": "每年一届：报名多在 3—5 月，决赛多在 8—9 月。常规周期（以官网当年通知为准）",
+                "official_url": "https://os.educg.net/",
+                "plan_payload": {
+                  "contest_key": "csc-os",
+                  "title": "全国大学生计算机系统能力大赛 · 操作系统设计赛",
+                  "category": "systems",
+                  "status": "观望",
+                  "target_year": 2027,
+                  "teammates": "",
+                  "notes": "路线图 · 美研 / 读博科研轨 · 大二：Systems 方向最对口的国赛，内核实现直接产出可展示的系统工程能力。",
+                  "deadline": "",
+                  "official_url": "https://os.educg.net/"
+                }
+              },
+              {
+                "id": "research-y2-kaggle",
+                "contest_id": "kaggle",
+                "title": "Kaggle Competitions",
+                "short": "Kaggle",
+                "role": "核心",
+                "spans": [
+                  [
+                    9,
+                    12
+                  ],
+                  [
+                    1,
+                    8
+                  ]
+                ],
+                "window_text": "9—12 月、1—8 月",
+                "target_year": 2027,
+                "why": "只打 Featured 与 Research；Playground 纯练手，别写进简历。",
+                "caution": "",
+                "category": "ai",
+                "cycle": "全年滚动上新；Featured / Research / Playground 三类并行，具体赛题截止时间以各赛题页为准。",
+                "official_url": "https://www.kaggle.com/competitions",
+                "plan_payload": {
+                  "contest_key": "kaggle",
+                  "title": "Kaggle Competitions",
+                  "category": "ai",
+                  "status": "观望",
+                  "target_year": 2027,
+                  "teammates": "",
+                  "notes": "路线图 · 美研 / 读博科研轨 · 大二：只打 Featured 与 Research；Playground 纯练手，别写进简历。",
+                  "deadline": "",
+                  "official_url": "https://www.kaggle.com/competitions"
+                }
+              },
+              {
+                "id": "research-y2-dachuang",
+                "contest_id": "dachuang",
+                "title": "大学生创新创业训练计划（大创）",
+                "short": "大创",
+                "role": "核心",
+                "spans": [
+                  [
+                    9,
+                    11
+                  ]
+                ],
+                "window_text": "9—11 月",
+                "target_year": 2027,
+                "why": "中期检查与成果沉淀：把立项产出做成论文初稿、软著或可演示系统。",
+                "caution": "",
+                "category": "comprehensive",
+                "cycle": "每年申报一次，常规春季立项、秋季结题；各校时间差异大，以本校教务/大创系统当年通知为准。",
+                "official_url": "https://cy.ncss.cn/",
+                "plan_payload": {
+                  "contest_key": "dachuang",
+                  "title": "大学生创新创业训练计划（大创）",
+                  "category": "comprehensive",
+                  "status": "观望",
+                  "target_year": 2027,
+                  "teammates": "",
+                  "notes": "路线图 · 美研 / 读博科研轨 · 大二：中期检查与成果沉淀：把立项产出做成论文初稿、软著或可演示系统。",
+                  "deadline": "",
+                  "official_url": "https://cy.ncss.cn/"
+                }
+              },
+              {
+                "id": "research-y2-neurips",
+                "contest_id": "neurips-comp",
+                "title": "NeurIPS Competition Track",
+                "short": "NeurIPS 竞赛",
+                "role": "加分",
+                "spans": [
+                  [
+                    6,
+                    8
+                  ]
+                ],
+                "window_text": "6—8 月",
+                "target_year": 2027,
+                "why": "顶会竞赛赛道，获奖方案常被邀请写 workshop 论文。",
+                "caution": "要投入整季算力，别和期末、暑研套磁撞车。",
+                "category": "ai",
+                "cycle": "每年一届：竞赛征集多在上半年，赛题多在夏秋开赛，会议在 12 月前后。常规周期（以官网当年通知为准）",
+                "official_url": "https://neurips.cc/",
+                "plan_payload": {
+                  "contest_key": "neurips-comp",
+                  "title": "NeurIPS Competition Track",
+                  "category": "ai",
+                  "status": "观望",
+                  "target_year": 2027,
+                  "teammates": "",
+                  "notes": "路线图 · 美研 / 读博科研轨 · 大二：顶会竞赛赛道，获奖方案常被邀请写 workshop 论文。（提醒：要投入整季算力，别和期末、暑研套磁撞车。）",
+                  "deadline": "",
+                  "official_url": "https://neurips.cc/"
+                }
+              },
+              {
+                "id": "research-y2-icml",
+                "contest_id": "icml-comp",
+                "title": "ICML Workshop Competitions",
+                "short": "ICML 竞赛",
+                "role": "加分",
+                "spans": [
+                  [
+                    4,
+                    7
+                  ]
+                ],
+                "window_text": "4—7 月",
+                "target_year": 2027,
+                "why": "ICML 官方竞赛少，主要以 workshop 挑战赛出现，数量少但质量高。",
+                "caution": "",
+                "category": "ai",
+                "cycle": "每年一届：workshop 与竞赛多在春季公布、夏季开赛，会议在 7—8 月。常规周期（以官网当年通知为准）",
+                "official_url": "https://icml.cc/",
+                "plan_payload": {
+                  "contest_key": "icml-comp",
+                  "title": "ICML Workshop Competitions",
+                  "category": "ai",
+                  "status": "观望",
+                  "target_year": 2027,
+                  "teammates": "",
+                  "notes": "路线图 · 美研 / 读博科研轨 · 大二：ICML 官方竞赛少，主要以 workshop 挑战赛出现，数量少但质量高。",
+                  "deadline": "",
+                  "official_url": "https://icml.cc/"
+                }
+              }
+            ]
+          },
+          {
+            "key": "y3",
+            "label": "大三",
+            "span": "2028–2029",
+            "start_year": 2028,
+            "focus": "冲刺科研论文与海外暑研",
+            "windows": [
+              {
+                "label": "暑研套磁高峰",
+                "spans": [
+                  [
+                    3,
+                    5
+                  ]
+                ],
+                "note": "教授名额先到先得，以目标实验室当年通知为准"
+              },
+              {
+                "label": "KDD Cup 赛期",
+                "spans": [
+                  [
+                    3,
+                    7
+                  ]
+                ],
+                "note": "春季公布、夏季收官，以官网当年通知为准"
+              },
+              {
+                "label": "美赛赛期",
+                "spans": [
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "note": "常规 1 月底—2 月初，以官网当年通知为准"
+              },
+              {
+                "label": "NeurIPS 会议",
+                "spans": [
+                  [
+                    12,
+                    12
+                  ]
+                ],
+                "note": "会议多在 12 月前后，以官网当年通知为准"
+              }
+            ],
+            "pitfalls": [
+              {
+                "label": "期末考试周",
+                "spans": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    6,
+                    6
+                  ]
+                ],
+                "note": "多在 1 月与 6 月下旬，以本校教务通知为准"
+              },
+              {
+                "label": "托福 / 雅思出分",
+                "spans": [
+                  [
+                    9,
+                    11
+                  ]
+                ],
+                "note": "语言成绩截止以目标院校官网要求为准"
+              },
+              {
+                "label": "大创结题",
+                "spans": [
+                  [
+                    9,
+                    11
+                  ]
+                ],
+                "note": "多在秋季，以本校大创系统通知为准"
+              }
+            ],
+            "nodes": [
+              {
+                "id": "research-y3-shuyan",
+                "contest_id": null,
+                "title": "海外暑研申请（套磁 + 面试）",
+                "short": "暑研申请",
+                "role": "主线",
+                "spans": [
+                  [
+                    3,
+                    5
+                  ]
+                ],
+                "window_text": "3—5 月",
+                "target_year": 2029,
+                "why": "大三春季是海外暑研套磁高峰，教授名额先到先得。",
+                "caution": "这是主线，竞赛要让路。",
+                "category": "",
+                "cycle": "",
+                "official_url": "",
+                "plan_payload": {
+                  "contest_key": "roadmap:research-y3-shuyan",
+                  "title": "海外暑研申请（套磁 + 面试）",
+                  "category": "",
+                  "status": "观望",
+                  "target_year": 2029,
+                  "teammates": "",
+                  "notes": "路线图 · 美研 / 读博科研轨 · 大三：大三春季是海外暑研套磁高峰，教授名额先到先得。（提醒：这是主线，竞赛要让路。）",
+                  "deadline": "",
+                  "official_url": ""
+                }
+              },
+              {
+                "id": "research-y3-paper",
+                "contest_id": null,
+                "title": "顶会论文投稿（一作 / 合作）",
+                "short": "论文投稿",
+                "role": "主线",
+                "spans": [
+                  [
+                    9,
+                    12
+                  ],
+                  [
+                    1,
+                    8
+                  ]
+                ],
+                "window_text": "9—12 月、1—8 月",
+                "target_year": 2029,
+                "why": "把大创与竞赛产出收敛成一作或合作论文，按目标会议的截稿时间推进。",
+                "caution": "截稿时间以目标会议官网为准，别按经验猜。",
+                "category": "",
+                "cycle": "",
+                "official_url": "",
+                "plan_payload": {
+                  "contest_key": "roadmap:research-y3-paper",
+                  "title": "顶会论文投稿（一作 / 合作）",
+                  "category": "",
+                  "status": "观望",
+                  "target_year": 2029,
+                  "teammates": "",
+                  "notes": "路线图 · 美研 / 读博科研轨 · 大三：把大创与竞赛产出收敛成一作或合作论文，按目标会议的截稿时间推进。（提醒：截稿时间以目标会议官网为准，别按经验猜。）",
+                  "deadline": "",
+                  "official_url": ""
+                }
+              },
+              {
+                "id": "research-y3-kdd",
+                "contest_id": "kdd-cup",
+                "title": "KDD Cup（ACM SIGKDD）",
+                "short": "KDD Cup",
+                "role": "加分",
+                "spans": [
+                  [
+                    3,
+                    7
+                  ]
+                ],
+                "window_text": "3—7 月",
+                "target_year": 2029,
+                "why": "数据挖掘界世界杯，与 KDD 同期，名次可直接写进论文与简历。",
+                "caution": "",
+                "category": "ai",
+                "cycle": "每年一届，赛题多在春季公布、夏季收官，与 KDD 会议同期。常规周期（以官网当年通知为准）",
+                "official_url": "https://kdd.org/kdd-cup",
+                "plan_payload": {
+                  "contest_key": "kdd-cup",
+                  "title": "KDD Cup（ACM SIGKDD）",
+                  "category": "ai",
+                  "status": "观望",
+                  "target_year": 2029,
+                  "teammates": "",
+                  "notes": "路线图 · 美研 / 读博科研轨 · 大三：数据挖掘界世界杯，与 KDD 同期，名次可直接写进论文与简历。",
+                  "deadline": "",
+                  "official_url": "https://kdd.org/kdd-cup"
+                }
+              },
+              {
+                "id": "research-y3-mcm",
+                "contest_id": "mcm-icm",
+                "title": "美国大学生数学建模竞赛（MCM/ICM）",
+                "short": "美赛",
+                "role": "加分",
+                "spans": [
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "window_text": "1—2 月",
+                "target_year": 2029,
+                "why": "全英文论文 + 4 天高强度，美研 CV 可以写。",
+                "caution": "",
+                "category": "math",
+                "cycle": "每年一届，常规 1 月底—2 月初开赛，赛程约 96 小时。常规周期（以官网当年通知为准）",
+                "official_url": "https://www.contest.comap.org/undergraduate/contests/",
+                "plan_payload": {
+                  "contest_key": "mcm-icm",
+                  "title": "美国大学生数学建模竞赛（MCM/ICM）",
+                  "category": "math",
+                  "status": "观望",
+                  "target_year": 2029,
+                  "teammates": "",
+                  "notes": "路线图 · 美研 / 读博科研轨 · 大三：全英文论文 + 4 天高强度，美研 CV 可以写。",
+                  "deadline": "",
+                  "official_url": "https://www.contest.comap.org/undergraduate/contests/"
+                }
+              }
+            ]
+          },
+          {
+            "key": "y4",
+            "label": "大四",
+            "span": "2029–2030",
+            "start_year": 2029,
+            "focus": "申请季收口",
+            "windows": [
+              {
+                "label": "申请季首轮",
+                "spans": [
+                  [
+                    9,
+                    12
+                  ]
+                ],
+                "note": "多数海外项目首轮在此窗口，以目标院校当年官网为准"
+              },
+              {
+                "label": "春季面试 / 补录",
+                "spans": [
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                "note": "以目标院校当年官网为准"
+              }
+            ],
+            "pitfalls": [
+              {
+                "label": "毕业设计 / 答辩",
+                "spans": [
+                  [
+                    3,
+                    6
+                  ]
+                ],
+                "note": "以本校毕业设计安排为准"
+              },
+              {
+                "label": "期末考试周",
+                "spans": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    6,
+                    6
+                  ]
+                ],
+                "note": "多在 1 月与 6 月下旬，以本校教务通知为准"
+              },
+              {
+                "label": "语言成绩最后补交",
+                "spans": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "note": "以目标院校官网要求为准"
+              }
+            ],
+            "nodes": [
+              {
+                "id": "research-y4-apply",
+                "contest_id": null,
+                "title": "申请材料（CV / PS / 推荐信）",
+                "short": "申请材料",
+                "role": "主线",
+                "spans": [
+                  [
+                    9,
+                    12
+                  ]
+                ],
+                "window_text": "9—12 月",
+                "target_year": 2029,
+                "why": "CV、PS、推荐信是申请季的核心交付物，别等到截止前才写。",
+                "caution": "截止时间以目标院校当年官网为准。",
+                "category": "",
+                "cycle": "",
+                "official_url": "",
+                "plan_payload": {
+                  "contest_key": "roadmap:research-y4-apply",
+                  "title": "申请材料（CV / PS / 推荐信）",
+                  "category": "",
+                  "status": "观望",
+                  "target_year": 2029,
+                  "teammates": "",
+                  "notes": "路线图 · 美研 / 读博科研轨 · 大四：CV、PS、推荐信是申请季的核心交付物，别等到截止前才写。（提醒：截止时间以目标院校当年官网为准。）",
+                  "deadline": "",
+                  "official_url": ""
+                }
+              },
+              {
+                "id": "research-y4-rebuttal",
+                "contest_id": null,
+                "title": "论文返修与再投",
+                "short": "论文返修",
+                "role": "加分",
+                "spans": [
+                  [
+                    1,
+                    6
+                  ]
+                ],
+                "window_text": "1—6 月",
+                "target_year": 2030,
+                "why": "Rebuttal 与返修是科研训练的一部分，别在申请季放弃。",
+                "caution": "",
+                "category": "",
+                "cycle": "",
+                "official_url": "",
+                "plan_payload": {
+                  "contest_key": "roadmap:research-y4-rebuttal",
+                  "title": "论文返修与再投",
+                  "category": "",
+                  "status": "观望",
+                  "target_year": 2030,
+                  "teammates": "",
+                  "notes": "路线图 · 美研 / 读博科研轨 · 大四：Rebuttal 与返修是科研训练的一部分，别在申请季放弃。",
+                  "deadline": "",
+                  "official_url": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "industry",
+        "name": "大厂 / 海外科技就业轨",
+        "badge": "硬通货优先",
+        "accent": "cyan",
+        "goal": "大一练算法与 CSP → 大二打区域赛与系统能力大赛 → 大三出作品与暑期实习 → 大四秋招春招收口。",
+        "principle": "简历只认硬通货：ICPC / CCPC 区域赛牌子、CSP 高分、系统能力大赛作品、Kaggle 名次。作品与实习经历的分量高于奖状数量。",
+        "years": [
+          {
+            "key": "y1",
+            "label": "大一",
+            "span": "2026–2027",
+            "start_year": 2026,
+            "focus": "算法底子与 CSP 首考，找到校队与队友",
+            "windows": [
+              {
+                "label": "CSP 认证窗口",
+                "spans": [
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    9,
+                    9
+                  ],
+                  [
+                    12,
+                    12
+                  ]
+                ],
+                "note": "每年约 3—5 次，以官网当年通知为准"
+              },
+              {
+                "label": "ICPC 网络赛 → 区域赛",
+                "spans": [
+                  [
+                    9,
+                    11
+                  ]
+                ],
+                "note": "网络赛多在 8—9 月、区域赛 9 月底—11 月，以官网当年通知为准"
+              },
+              {
+                "label": "天梯赛 / 蓝桥杯",
+                "spans": [
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    5,
+                    6
+                  ]
+                ],
+                "note": "天梯赛多在 3—4 月，蓝桥杯省赛 4 月、国赛 5—6 月，以官网当年通知为准"
+              }
+            ],
+            "pitfalls": [
+              {
+                "label": "期末考试周",
+                "spans": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    6,
+                    6
+                  ]
+                ],
+                "note": "多在 1 月与 6 月下旬，以本校教务通知为准"
+              },
+              {
+                "label": "课程项目交付期",
+                "spans": [
+                  [
+                    5,
+                    6
+                  ]
+                ],
+                "note": "多在 5—6 月，以本校课程安排为准"
+              }
+            ],
+            "nodes": [
+              {
+                "id": "industry-y1-csp",
+                "contest_id": "csp",
+                "title": "CCF CSP 软件能力认证",
+                "short": "CSP",
+                "role": "核心",
+                "spans": [
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    9,
+                    9
+                  ],
+                  [
+                    12,
+                    12
+                  ]
+                ],
+                "window_text": "5—6 月、9 月、12 月",
+                "target_year": 2026,
+                "why": "大厂笔试与保研机试都认，是性价比最高的能力证明。",
+                "caution": "",
+                "category": "algo",
+                "cycle": "每年约 3—5 次（近年多见于 5/6/9/12 月前后），以官网当期报名通知为准。",
+                "official_url": "https://cspro.org/",
+                "plan_payload": {
+                  "contest_key": "csp",
+                  "title": "CCF CSP 软件能力认证",
+                  "category": "algo",
+                  "status": "观望",
+                  "target_year": 2026,
+                  "teammates": "",
+                  "notes": "路线图 · 大厂 / 海外科技就业轨 · 大一：大厂笔试与保研机试都认，是性价比最高的能力证明。",
+                  "deadline": "",
+                  "official_url": "https://cspro.org/"
+                }
+              },
+              {
+                "id": "industry-y1-icpc",
+                "contest_id": "icpc",
+                "title": "ICPC 国际大学生程序设计竞赛",
+                "short": "ICPC",
+                "role": "核心",
+                "spans": [
+                  [
+                    9,
+                    11
+                  ]
+                ],
+                "window_text": "9—11 月",
+                "target_year": 2026,
+                "why": "大一先打网络赛与校赛找队友，区域赛拿牌才是简历硬通货。",
+                "caution": "别大一就 all-in 区域赛，先把训练量堆起来。",
+                "category": "algo",
+                "cycle": "每年一届：网络赛 8—9 月 → 亚洲区域赛 9 月底—11 月 → EC Final 12 月 → World Finals 次年 4—6 月。常规周期（以官网当年通知为准）",
+                "official_url": "https://icpc.global/",
+                "plan_payload": {
+                  "contest_key": "icpc",
+                  "title": "ICPC 国际大学生程序设计竞赛",
+                  "category": "algo",
+                  "status": "观望",
+                  "target_year": 2026,
+                  "teammates": "",
+                  "notes": "路线图 · 大厂 / 海外科技就业轨 · 大一：大一先打网络赛与校赛找队友，区域赛拿牌才是简历硬通货。（提醒：别大一就 all-in 区域赛，先把训练量堆起来。）",
+                  "deadline": "",
+                  "official_url": "https://icpc.global/"
+                }
+              },
+              {
+                "id": "industry-y1-gplt",
+                "contest_id": "gplt",
+                "title": "中国高校计算机大赛 · 团体程序设计天梯赛（GPLT）",
+                "short": "天梯赛",
+                "role": "练手",
+                "spans": [
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                "window_text": "3—4 月",
+                "target_year": 2027,
+                "why": "团体赛、重基础与协作，适合大一练手和建立校队归属。",
+                "caution": "",
+                "category": "algo",
+                "cycle": "每年一届，常规春季（3—4 月）由各校组织选拔与参赛。常规周期（以官网当年通知为准）",
+                "official_url": "https://gplt.patest.cn/",
+                "plan_payload": {
+                  "contest_key": "gplt",
+                  "title": "中国高校计算机大赛 · 团体程序设计天梯赛（GPLT）",
+                  "category": "algo",
+                  "status": "观望",
+                  "target_year": 2027,
+                  "teammates": "",
+                  "notes": "路线图 · 大厂 / 海外科技就业轨 · 大一：团体赛、重基础与协作，适合大一练手和建立校队归属。",
+                  "deadline": "",
+                  "official_url": "https://gplt.patest.cn/"
+                }
+              },
+              {
+                "id": "industry-y1-lanqiao",
+                "contest_id": "lanqiao",
+                "title": "蓝桥杯全国软件和信息技术专业人才大赛",
+                "short": "蓝桥杯",
+                "role": "练手",
+                "spans": [
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    5,
+                    6
+                  ]
+                ],
+                "window_text": "4 月、5—6 月",
+                "target_year": 2027,
+                "why": "入门热身，获奖面宽但区分度低，体验一次即可。",
+                "caution": "",
+                "category": "algo",
+                "cycle": "每年一届：省赛多在 4 月，国赛多在 5—6 月。常规周期（以官网当年通知为准）",
+                "official_url": "https://dasai.lanqiao.cn/",
+                "plan_payload": {
+                  "contest_key": "lanqiao",
+                  "title": "蓝桥杯全国软件和信息技术专业人才大赛",
+                  "category": "algo",
+                  "status": "观望",
+                  "target_year": 2027,
+                  "teammates": "",
+                  "notes": "路线图 · 大厂 / 海外科技就业轨 · 大一：入门热身，获奖面宽但区分度低，体验一次即可。",
+                  "deadline": "",
+                  "official_url": "https://dasai.lanqiao.cn/"
+                }
+              }
+            ]
+          },
+          {
+            "key": "y2",
+            "label": "大二",
+            "span": "2027–2028",
+            "start_year": 2027,
+            "focus": "区域赛拿牌，系统能力大赛出作品",
+            "windows": [
+              {
+                "label": "ICPC 网络赛 → 区域赛",
+                "spans": [
+                  [
+                    9,
+                    11
+                  ]
+                ],
+                "note": "网络赛多在 8—9 月、区域赛 9 月底—11 月，以官网当年通知为准"
+              },
+              {
+                "label": "CCPC 网络赛 → 区域赛",
+                "spans": [
+                  [
+                    9,
+                    9
+                  ],
+                  [
+                    11,
+                    12
+                  ]
+                ],
+                "note": "多在 9—12 月，以官网当年通知为准"
+              },
+              {
+                "label": "系统能力大赛",
+                "spans": [
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    7,
+                    8
+                  ]
+                ],
+                "note": "报名多在 3—5 月、决赛多在 7—9 月，以官网当年通知为准"
+              }
+            ],
+            "pitfalls": [
+              {
+                "label": "期末考试周",
+                "spans": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    6,
+                    6
+                  ]
+                ],
+                "note": "多在 1 月与 6 月下旬，以本校教务通知为准"
+              },
+              {
+                "label": "暑期实习投递",
+                "spans": [
+                  [
+                    3,
+                    5
+                  ]
+                ],
+                "note": "部分大厂开放低年级实习，以各厂官网当年通知为准"
+              }
+            ],
+            "nodes": [
+              {
+                "id": "industry-y2-icpc",
+                "contest_id": "icpc",
+                "title": "ICPC 国际大学生程序设计竞赛",
+                "short": "ICPC",
+                "role": "核心",
+                "spans": [
+                  [
+                    9,
+                    11
+                  ]
+                ],
+                "window_text": "9—11 月",
+                "target_year": 2027,
+                "why": "区域赛牌子是大厂校招面试里最常被追问的硬通货。",
+                "caution": "",
+                "category": "algo",
+                "cycle": "每年一届：网络赛 8—9 月 → 亚洲区域赛 9 月底—11 月 → EC Final 12 月 → World Finals 次年 4—6 月。常规周期（以官网当年通知为准）",
+                "official_url": "https://icpc.global/",
+                "plan_payload": {
+                  "contest_key": "icpc",
+                  "title": "ICPC 国际大学生程序设计竞赛",
+                  "category": "algo",
+                  "status": "观望",
+                  "target_year": 2027,
+                  "teammates": "",
+                  "notes": "路线图 · 大厂 / 海外科技就业轨 · 大二：区域赛牌子是大厂校招面试里最常被追问的硬通货。",
+                  "deadline": "",
+                  "official_url": "https://icpc.global/"
+                }
+              },
+              {
+                "id": "industry-y2-ccpc",
+                "contest_id": "ccpc",
+                "title": "CCPC 中国大学生程序设计竞赛",
+                "short": "CCPC",
+                "role": "核心",
+                "spans": [
+                  [
+                    9,
+                    9
+                  ],
+                  [
+                    11,
+                    12
+                  ]
+                ],
+                "window_text": "9 月、11—12 月",
+                "target_year": 2027,
+                "why": "赛制与 ICPC 同源，名额更友好。",
+                "caution": "",
+                "category": "algo",
+                "cycle": "每年一届：网络赛与区域赛多在 9—12 月，国赛（CCPC Final）常在 12 月前后。常规周期（以官网当年通知为准）",
+                "official_url": "https://ccpc.io/",
+                "plan_payload": {
+                  "contest_key": "ccpc",
+                  "title": "CCPC 中国大学生程序设计竞赛",
+                  "category": "algo",
+                  "status": "观望",
+                  "target_year": 2027,
+                  "teammates": "",
+                  "notes": "路线图 · 大厂 / 海外科技就业轨 · 大二：赛制与 ICPC 同源，名额更友好。",
+                  "deadline": "",
+                  "official_url": "https://ccpc.io/"
+                }
+              },
+              {
+                "id": "industry-y2-csc-os",
+                "contest_id": "csc-os",
+                "title": "全国大学生计算机系统能力大赛 · 操作系统设计赛",
+                "short": "OS 设计赛",
+                "role": "核心",
+                "spans": [
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    7,
+                    8
+                  ]
+                ],
+                "window_text": "3—5 月、7—8 月",
+                "target_year": 2027,
+                "why": "Systems 与 ML Infra 方向最对口，内核实现可直接展示。",
+                "caution": "",
+                "category": "systems",
+                "cycle": "每年一届：报名多在 3—5 月，决赛多在 8—9 月。常规周期（以官网当年通知为准）",
+                "official_url": "https://os.educg.net/",
+                "plan_payload": {
+                  "contest_key": "csc-os",
+                  "title": "全国大学生计算机系统能力大赛 · 操作系统设计赛",
+                  "category": "systems",
+                  "status": "观望",
+                  "target_year": 2027,
+                  "teammates": "",
+                  "notes": "路线图 · 大厂 / 海外科技就业轨 · 大二：Systems 与 ML Infra 方向最对口，内核实现可直接展示。",
+                  "deadline": "",
+                  "official_url": "https://os.educg.net/"
+                }
+              },
+              {
+                "id": "industry-y2-csc-db",
+                "contest_id": "csc-db",
+                "title": "全国大学生计算机系统能力大赛 · 数据库管理系统设计赛",
+                "short": "数据库系统赛",
+                "role": "加分",
+                "spans": [
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    7,
+                    8
+                  ]
+                ],
+                "window_text": "4 月、7—8 月",
+                "target_year": 2027,
+                "why": "数据库内核赛道，最贴近大厂基础架构岗。",
+                "caution": "",
+                "category": "systems",
+                "cycle": "每年一届：多在 4 月启动、7—9 月收官。常规周期（以官网当年通知为准）",
+                "official_url": "https://db.educg.net/",
+                "plan_payload": {
+                  "contest_key": "csc-db",
+                  "title": "全国大学生计算机系统能力大赛 · 数据库管理系统设计赛",
+                  "category": "systems",
+                  "status": "观望",
+                  "target_year": 2027,
+                  "teammates": "",
+                  "notes": "路线图 · 大厂 / 海外科技就业轨 · 大二：数据库内核赛道，最贴近大厂基础架构岗。",
+                  "deadline": "",
+                  "official_url": "https://db.educg.net/"
+                }
+              },
+              {
+                "id": "industry-y2-kaggle",
+                "contest_id": "kaggle",
+                "title": "Kaggle Competitions",
+                "short": "Kaggle",
+                "role": "加分",
+                "spans": [
+                  [
+                    9,
+                    12
+                  ],
+                  [
+                    1,
+                    8
+                  ]
+                ],
+                "window_text": "9—12 月、1—8 月",
+                "target_year": 2027,
+                "why": "Featured 有奖金与正式榜单，名次可写进简历。",
+                "caution": "",
+                "category": "ai",
+                "cycle": "全年滚动上新；Featured / Research / Playground 三类并行，具体赛题截止时间以各赛题页为准。",
+                "official_url": "https://www.kaggle.com/competitions",
+                "plan_payload": {
+                  "contest_key": "kaggle",
+                  "title": "Kaggle Competitions",
+                  "category": "ai",
+                  "status": "观望",
+                  "target_year": 2027,
+                  "teammates": "",
+                  "notes": "路线图 · 大厂 / 海外科技就业轨 · 大二：Featured 有奖金与正式榜单，名次可写进简历。",
+                  "deadline": "",
+                  "official_url": "https://www.kaggle.com/competitions"
+                }
+              }
+            ]
+          },
+          {
+            "key": "y3",
+            "label": "大三",
+            "span": "2028–2029",
+            "start_year": 2028,
+            "focus": "作品打磨与暑期实习",
+            "windows": [
+              {
+                "label": "系统能力大赛 / 信安赛",
+                "spans": [
+                  [
+                    3,
+                    6
+                  ],
+                  [
+                    7,
+                    8
+                  ]
+                ],
+                "note": "报名多在春季、决赛多在 7—9 月，以官网当年通知为准"
+              },
+              {
+                "label": "暑期实习",
+                "spans": [
+                  [
+                    6,
+                    8
+                  ]
+                ],
+                "note": "以各厂官网当年通知为准"
+              },
+              {
+                "label": "CCPC 赛期",
+                "spans": [
+                  [
+                    9,
+                    9
+                  ],
+                  [
+                    11,
+                    12
+                  ]
+                ],
+                "note": "网络赛与区域赛多在 9—12 月，以官网当年通知为准"
+              }
+            ],
+            "pitfalls": [
+              {
+                "label": "期末考试周",
+                "spans": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    6,
+                    6
+                  ]
+                ],
+                "note": "多在 1 月与 6 月下旬，以本校教务通知为准"
+              },
+              {
+                "label": "暑期实习面试高峰",
+                "spans": [
+                  [
+                    4,
+                    6
+                  ]
+                ],
+                "note": "与竞赛冲刺冲突时优先保证实习"
+              }
+            ],
+            "nodes": [
+              {
+                "id": "industry-y3-intern",
+                "contest_id": null,
+                "title": "暑期实习（研发岗）",
+                "short": "暑期实习",
+                "role": "主线",
+                "spans": [
+                  [
+                    6,
+                    8
+                  ]
+                ],
+                "window_text": "6—8 月",
+                "target_year": 2028,
+                "why": "暑期实习转正是大厂校招最稳的路径。",
+                "caution": "实习和竞赛抢时间，优先保证实习。",
+                "category": "",
+                "cycle": "",
+                "official_url": "",
+                "plan_payload": {
+                  "contest_key": "roadmap:industry-y3-intern",
+                  "title": "暑期实习（研发岗）",
+                  "category": "",
+                  "status": "观望",
+                  "target_year": 2028,
+                  "teammates": "",
+                  "notes": "路线图 · 大厂 / 海外科技就业轨 · 大三：暑期实习转正是大厂校招最稳的路径。（提醒：实习和竞赛抢时间，优先保证实习。）",
+                  "deadline": "",
+                  "official_url": ""
+                }
+              },
+              {
+                "id": "industry-y3-compiler",
+                "contest_id": "csc-compiler",
+                "title": "全国大学生计算机系统能力大赛 · 编译系统设计赛",
+                "short": "编译系统赛",
+                "role": "加分",
+                "spans": [
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    9,
+                    10
+                  ]
+                ],
+                "window_text": "4 月、9—10 月",
+                "target_year": 2028,
+                "why": "编译器赛道，对 PL 与系统方向是不可替代的硬核背书。",
+                "caution": "",
+                "category": "systems",
+                "cycle": "每年一届：多在 4 月启动、9—10 月收官。常规周期（以官网当年通知为准）",
+                "official_url": "https://compiler.educg.net/",
+                "plan_payload": {
+                  "contest_key": "csc-compiler",
+                  "title": "全国大学生计算机系统能力大赛 · 编译系统设计赛",
+                  "category": "systems",
+                  "status": "观望",
+                  "target_year": 2028,
+                  "teammates": "",
+                  "notes": "路线图 · 大厂 / 海外科技就业轨 · 大三：编译器赛道，对 PL 与系统方向是不可替代的硬核背书。",
+                  "deadline": "",
+                  "official_url": "https://compiler.educg.net/"
+                }
+              },
+              {
+                "id": "industry-y3-ciscn",
+                "contest_id": "ciscn",
+                "title": "全国大学生信息安全竞赛",
+                "short": "信安赛",
+                "role": "加分",
+                "spans": [
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    7,
+                    8
+                  ]
+                ],
+                "window_text": "4—6 月、7—8 月",
+                "target_year": 2028,
+                "why": "安全方向国内第一梯队，CTF 队伍可直接打实践能力赛。",
+                "caution": "",
+                "category": "systems",
+                "cycle": "每年一届：作品赛报名多在 4—6 月、决赛多在 7—8 月；创新实践能力赛另有独立赛程。常规周期（以官网当年通知为准）",
+                "official_url": "http://www.ciscn.cn/",
+                "plan_payload": {
+                  "contest_key": "ciscn",
+                  "title": "全国大学生信息安全竞赛",
+                  "category": "systems",
+                  "status": "观望",
+                  "target_year": 2028,
+                  "teammates": "",
+                  "notes": "路线图 · 大厂 / 海外科技就业轨 · 大三：安全方向国内第一梯队，CTF 队伍可直接打实践能力赛。",
+                  "deadline": "",
+                  "official_url": "http://www.ciscn.cn/"
+                }
+              },
+              {
+                "id": "industry-y3-ccpc",
+                "contest_id": "ccpc",
+                "title": "CCPC 中国大学生程序设计竞赛",
+                "short": "CCPC",
+                "role": "核心",
+                "spans": [
+                  [
+                    9,
+                    9
+                  ],
+                  [
+                    11,
+                    12
+                  ]
+                ],
+                "window_text": "9 月、11—12 月",
+                "target_year": 2028,
+                "why": "国赛（CCPC Final）常在 12 月前后。",
+                "caution": "",
+                "category": "algo",
+                "cycle": "每年一届：网络赛与区域赛多在 9—12 月，国赛（CCPC Final）常在 12 月前后。常规周期（以官网当年通知为准）",
+                "official_url": "https://ccpc.io/",
+                "plan_payload": {
+                  "contest_key": "ccpc",
+                  "title": "CCPC 中国大学生程序设计竞赛",
+                  "category": "algo",
+                  "status": "观望",
+                  "target_year": 2028,
+                  "teammates": "",
+                  "notes": "路线图 · 大厂 / 海外科技就业轨 · 大三：国赛（CCPC Final）常在 12 月前后。",
+                  "deadline": "",
+                  "official_url": "https://ccpc.io/"
+                }
+              },
+              {
+                "id": "industry-y3-hackathon",
+                "contest_id": null,
+                "title": "工程黑客松（自选赛题）",
+                "short": "工程黑客松",
+                "role": "加分",
+                "spans": [
+                  [
+                    9,
+                    12
+                  ],
+                  [
+                    1,
+                    8
+                  ]
+                ],
+                "window_text": "9—12 月、1—8 月",
+                "target_year": 2028,
+                "why": "短期高强度工程交付，适合把作品集做厚。",
+                "caution": "以各黑客松官网当年通知为准，别把奖金当目标。",
+                "category": "",
+                "cycle": "",
+                "official_url": "",
+                "plan_payload": {
+                  "contest_key": "roadmap:industry-y3-hackathon",
+                  "title": "工程黑客松（自选赛题）",
+                  "category": "",
+                  "status": "观望",
+                  "target_year": 2028,
+                  "teammates": "",
+                  "notes": "路线图 · 大厂 / 海外科技就业轨 · 大三：短期高强度工程交付，适合把作品集做厚。（提醒：以各黑客松官网当年通知为准，别把奖金当目标。）",
+                  "deadline": "",
+                  "official_url": ""
+                }
+              }
+            ]
+          },
+          {
+            "key": "y4",
+            "label": "大四",
+            "span": "2029–2030",
+            "start_year": 2029,
+            "focus": "秋招春招收口",
+            "windows": [
+              {
+                "label": "秋招",
+                "spans": [
+                  [
+                    9,
+                    11
+                  ]
+                ],
+                "note": "大四上主战场，以各厂官网当年通知为准"
+              },
+              {
+                "label": "春招补录",
+                "spans": [
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                "note": "以各厂官网当年通知为准"
+              }
+            ],
+            "pitfalls": [
+              {
+                "label": "毕业设计 / 答辩",
+                "spans": [
+                  [
+                    3,
+                    6
+                  ]
+                ],
+                "note": "以本校毕业设计安排为准"
+              },
+              {
+                "label": "期末考试周",
+                "spans": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    6,
+                    6
+                  ]
+                ],
+                "note": "多在 1 月与 6 月下旬，以本校教务通知为准"
+              }
+            ],
+            "nodes": [
+              {
+                "id": "industry-y4-autumn",
+                "contest_id": null,
+                "title": "秋招（正式批）",
+                "short": "秋招",
+                "role": "主线",
+                "spans": [
+                  [
+                    9,
+                    11
+                  ]
+                ],
+                "window_text": "9—11 月",
+                "target_year": 2029,
+                "why": "大四上秋招是主战场，算法与系统作品集要提前备好。",
+                "caution": "",
+                "category": "",
+                "cycle": "",
+                "official_url": "",
+                "plan_payload": {
+                  "contest_key": "roadmap:industry-y4-autumn",
+                  "title": "秋招（正式批）",
+                  "category": "",
+                  "status": "观望",
+                  "target_year": 2029,
+                  "teammates": "",
+                  "notes": "路线图 · 大厂 / 海外科技就业轨 · 大四：大四上秋招是主战场，算法与系统作品集要提前备好。",
+                  "deadline": "",
+                  "official_url": ""
+                }
+              },
+              {
+                "id": "industry-y4-spring",
+                "contest_id": null,
+                "title": "春招补录",
+                "short": "春招补录",
+                "role": "加分",
+                "spans": [
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                "window_text": "2—4 月",
+                "target_year": 2030,
+                "why": "春招补录是秋招没上岸时的第二次窗口。",
+                "caution": "",
+                "category": "",
+                "cycle": "",
+                "official_url": "",
+                "plan_payload": {
+                  "contest_key": "roadmap:industry-y4-spring",
+                  "title": "春招补录",
+                  "category": "",
+                  "status": "观望",
+                  "target_year": 2030,
+                  "teammates": "",
+                  "notes": "路线图 · 大厂 / 海外科技就业轨 · 大四：春招补录是秋招没上岸时的第二次窗口。",
+                  "deadline": "",
+                  "official_url": ""
+                }
+              },
+              {
+                "id": "industry-y4-icpc",
+                "contest_id": "icpc",
+                "title": "ICPC 国际大学生程序设计竞赛",
+                "short": "ICPC",
+                "role": "加分",
+                "spans": [
+                  [
+                    9,
+                    11
+                  ]
+                ],
+                "window_text": "9—11 月",
+                "target_year": 2029,
+                "why": "若还有参赛资格就打收官战，没有就专注秋招。",
+                "caution": "参赛资格与学籍要求以官网当年通知为准。",
+                "category": "algo",
+                "cycle": "每年一届：网络赛 8—9 月 → 亚洲区域赛 9 月底—11 月 → EC Final 12 月 → World Finals 次年 4—6 月。常规周期（以官网当年通知为准）",
+                "official_url": "https://icpc.global/",
+                "plan_payload": {
+                  "contest_key": "icpc",
+                  "title": "ICPC 国际大学生程序设计竞赛",
+                  "category": "algo",
+                  "status": "观望",
+                  "target_year": 2029,
+                  "teammates": "",
+                  "notes": "路线图 · 大厂 / 海外科技就业轨 · 大四：若还有参赛资格就打收官战，没有就专注秋招。（提醒：参赛资格与学籍要求以官网当年通知为准。）",
+                  "deadline": "",
+                  "official_url": "https://icpc.global/"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "baoyan",
+        "name": "国内顶尖保研轨",
+        "badge": "奇偶年对表",
+        "accent": "pink",
+        "goal": "大一打基础拿综测 → 大二对表挑战杯与创新大赛 → 大三冲刺省赛国赛与夏令营 → 大四预推免收口。",
+        "principle": "保研看综测排名与面试表现：挑战杯、创新大赛是综测加分主力，ICPC / CCPC 与数模是面试里的硬牌。按奇偶年对表，别把大挑当小挑打。",
+        "years": [
+          {
+            "key": "y1",
+            "label": "大一",
+            "span": "2026–2027",
+            "start_year": 2026,
+            "focus": "打牢算法与数模基础，先把综测底盘做出来",
+            "windows": [
+              {
+                "label": "CUMCM 赛期",
+                "spans": [
+                  [
+                    9,
+                    9
+                  ]
+                ],
+                "note": "常规 9 月，以官网当年通知为准"
+              },
+              {
+                "label": "CSP 认证窗口",
+                "spans": [
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    9,
+                    9
+                  ],
+                  [
+                    12,
+                    12
+                  ]
+                ],
+                "note": "每年约 3—5 次，以官网当年通知为准"
+              },
+              {
+                "label": "大挑省赛推进",
+                "spans": [
+                  [
+                    3,
+                    5
+                  ]
+                ],
+                "note": "逢奇数年办全国赛，省赛多在春季，以官网当年通知为准"
+              }
+            ],
+            "pitfalls": [
+              {
+                "label": "期末考试周",
+                "spans": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    6,
+                    6
+                  ]
+                ],
+                "note": "多在 1 月与 6 月下旬，以本校教务通知为准"
+              },
+              {
+                "label": "大创立项材料期",
+                "spans": [
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                "note": "与期末、竞赛冲刺容易撞车，先把导师和题目定下来"
+              }
+            ],
+            "nodes": [
+              {
+                "id": "baoyan-y1-da",
+                "contest_id": "tiaozhanbei-da",
+                "title": "“挑战杯”全国大学生课外学术科技作品竞赛（大挑）",
+                "short": "大挑",
+                "role": "核心",
+                "spans": [
+                  [
+                    3,
+                    5
+                  ]
+                ],
+                "window_text": "3—5 月",
+                "target_year": 2027,
+                "why": "逢奇数年办全国赛：2027 年省赛多在春季（大一在读），全国赛在当年秋（进入大二上）。",
+                "caution": "周期长、需导师支持，大一先跟师兄师姐做子模块攒经验。",
+                "category": "comprehensive",
+                "cycle": "每两年一届，逢奇数年办全国赛；校赛常在赛前一年秋季启动。常规周期（以官网当年通知为准）",
+                "official_url": "https://www.tiaozhanbei.net/",
+                "plan_payload": {
+                  "contest_key": "tiaozhanbei-da",
+                  "title": "“挑战杯”全国大学生课外学术科技作品竞赛（大挑）",
+                  "category": "comprehensive",
+                  "status": "观望",
+                  "target_year": 2027,
+                  "teammates": "",
+                  "notes": "路线图 · 国内顶尖保研轨 · 大一：逢奇数年办全国赛：2027 年省赛多在春季（大一在读），全国赛在当年秋（进入大二上）。（提醒：周期长、需导师支持，大一先跟师兄师姐做子模块攒经验。）",
+                  "deadline": "",
+                  "official_url": "https://www.tiaozhanbei.net/"
+                }
+              },
+              {
+                "id": "baoyan-y1-cumcm",
+                "contest_id": "cumcm",
+                "title": "全国大学生数学建模竞赛（CUMCM）",
+                "short": "国赛数模",
+                "role": "核心",
+                "spans": [
+                  [
+                    9,
+                    9
+                  ]
+                ],
+                "window_text": "9 月",
+                "target_year": 2026,
+                "why": "CS 同学最容易拿国家级奖的正规赛事，综测加分明确。",
+                "caution": "",
+                "category": "math",
+                "cycle": "每年一届，固定 9 月（多为 9 月第二个周四 18:00 起连续 72 小时）；报名经学校教务统一报赛区。常规周期（以官网当年通知为准）",
+                "official_url": "https://www.mcm.edu.cn/",
+                "plan_payload": {
+                  "contest_key": "cumcm",
+                  "title": "全国大学生数学建模竞赛（CUMCM）",
+                  "category": "math",
+                  "status": "观望",
+                  "target_year": 2026,
+                  "teammates": "",
+                  "notes": "路线图 · 国内顶尖保研轨 · 大一：CS 同学最容易拿国家级奖的正规赛事，综测加分明确。",
+                  "deadline": "",
+                  "official_url": "https://www.mcm.edu.cn/"
+                }
+              },
+              {
+                "id": "baoyan-y1-csp",
+                "contest_id": "csp",
+                "title": "CCF CSP 软件能力认证",
+                "short": "CSP",
+                "role": "加分",
+                "spans": [
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    9,
+                    9
+                  ],
+                  [
+                    12,
+                    12
+                  ]
+                ],
+                "window_text": "5—6 月、9 月、12 月",
+                "target_year": 2026,
+                "why": "保研机试、考研复试都认。",
+                "caution": "",
+                "category": "algo",
+                "cycle": "每年约 3—5 次（近年多见于 5/6/9/12 月前后），以官网当期报名通知为准。",
+                "official_url": "https://cspro.org/",
+                "plan_payload": {
+                  "contest_key": "csp",
+                  "title": "CCF CSP 软件能力认证",
+                  "category": "algo",
+                  "status": "观望",
+                  "target_year": 2026,
+                  "teammates": "",
+                  "notes": "路线图 · 国内顶尖保研轨 · 大一：保研机试、考研复试都认。",
+                  "deadline": "",
+                  "official_url": "https://cspro.org/"
+                }
+              },
+              {
+                "id": "baoyan-y1-dachuang",
+                "contest_id": "dachuang",
+                "title": "大学生创新创业训练计划（大创）",
+                "short": "大创",
+                "role": "核心",
+                "spans": [
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                "window_text": "3—4 月",
+                "target_year": 2027,
+                "why": "有立项经费与导师绑定，产出可转论文、软著或竞赛作品。",
+                "caution": "",
+                "category": "comprehensive",
+                "cycle": "每年申报一次，常规春季立项、秋季结题；各校时间差异大，以本校教务/大创系统当年通知为准。",
+                "official_url": "https://cy.ncss.cn/",
+                "plan_payload": {
+                  "contest_key": "dachuang",
+                  "title": "大学生创新创业训练计划（大创）",
+                  "category": "comprehensive",
+                  "status": "观望",
+                  "target_year": 2027,
+                  "teammates": "",
+                  "notes": "路线图 · 国内顶尖保研轨 · 大一：有立项经费与导师绑定，产出可转论文、软著或竞赛作品。",
+                  "deadline": "",
+                  "official_url": "https://cy.ncss.cn/"
+                }
+              }
+            ]
+          },
+          {
+            "key": "y2",
+            "label": "大二",
+            "span": "2027–2028",
+            "start_year": 2027,
+            "focus": "对表奇偶年：创新大赛与大挑收口，小挑启动",
+            "windows": [
+              {
+                "label": "创新大赛推进",
+                "spans": [
+                  [
+                    4,
+                    8
+                  ],
+                  [
+                    10,
+                    11
+                  ]
+                ],
+                "note": "校赛省赛在夏秋、全国总决赛多在 10—11 月，以官网当年通知为准"
+              },
+              {
+                "label": "小挑省赛推进",
+                "spans": [
+                  [
+                    3,
+                    5
+                  ]
+                ],
+                "note": "逢偶数年办全国赛，省赛多在春季，以官网当年通知为准"
+              },
+              {
+                "label": "大挑全国赛",
+                "spans": [
+                  [
+                    10,
+                    11
+                  ]
+                ],
+                "note": "2027 年秋（进入大二上），以官网当年通知为准"
+              },
+              {
+                "label": "ICPC / CCPC 赛期",
+                "spans": [
+                  [
+                    9,
+                    9
+                  ],
+                  [
+                    10,
+                    12
+                  ]
+                ],
+                "note": "网络赛 8—9 月、区域赛多在 9—12 月，以官网当年通知为准"
+              }
+            ],
+            "pitfalls": [
+              {
+                "label": "期末考试周",
+                "spans": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    6,
+                    6
+                  ]
+                ],
+                "note": "多在 1 月与 6 月下旬，以本校教务通知为准"
+              },
+              {
+                "label": "大创中期检查",
+                "spans": [
+                  [
+                    10,
+                    11
+                  ]
+                ],
+                "note": "多在秋季学期中，以本校大创系统通知为准"
+              }
+            ],
+            "nodes": [
+              {
+                "id": "baoyan-y2-xiao",
+                "contest_id": "tiaozhanbei-xiao",
+                "title": "“挑战杯”中国大学生创业计划竞赛（小挑）",
+                "short": "小挑",
+                "role": "核心",
+                "spans": [
+                  [
+                    3,
+                    5
+                  ]
+                ],
+                "window_text": "3—5 月",
+                "target_year": 2028,
+                "why": "逢偶数年办全国赛：2028 年省赛多在春季，全国赛在当年秋（进入大三上）。",
+                "caution": "商业计划书 + 路演，周期长、组队杂；没有可落地产品先别开坑。",
+                "category": "comprehensive",
+                "cycle": "每两年一届，逢偶数年办全国赛，与大挑交叉轮流。常规周期（以官网当年通知为准）",
+                "official_url": "https://www.tiaozhanbei.net/",
+                "plan_payload": {
+                  "contest_key": "tiaozhanbei-xiao",
+                  "title": "“挑战杯”中国大学生创业计划竞赛（小挑）",
+                  "category": "comprehensive",
+                  "status": "观望",
+                  "target_year": 2028,
+                  "teammates": "",
+                  "notes": "路线图 · 国内顶尖保研轨 · 大二：逢偶数年办全国赛：2028 年省赛多在春季，全国赛在当年秋（进入大三上）。（提醒：商业计划书 + 路演，周期长、组队杂；没有可落地产品先别开坑。）",
+                  "deadline": "",
+                  "official_url": "https://www.tiaozhanbei.net/"
+                }
+              },
+              {
+                "id": "baoyan-y2-cicsic",
+                "contest_id": "cicsic",
+                "title": "中国国际大学生创新大赛（原“互联网+”）",
+                "short": "创新大赛",
+                "role": "核心",
+                "spans": [
+                  [
+                    4,
+                    8
+                  ],
+                  [
+                    10,
+                    11
+                  ]
+                ],
+                "window_text": "4—8 月、10—11 月",
+                "target_year": 2027,
+                "why": "覆盖面最大的双创赛事，综测加分明确，但会占用整学期。",
+                "caution": "",
+                "category": "comprehensive",
+                "cycle": "每年一届，常规 4—10 月推进：校赛/省赛在夏秋，全国总决赛多在 10—11 月。常规周期（以官网当年通知为准）",
+                "official_url": "https://cy.ncss.cn/",
+                "plan_payload": {
+                  "contest_key": "cicsic",
+                  "title": "中国国际大学生创新大赛（原“互联网+”）",
+                  "category": "comprehensive",
+                  "status": "观望",
+                  "target_year": 2027,
+                  "teammates": "",
+                  "notes": "路线图 · 国内顶尖保研轨 · 大二：覆盖面最大的双创赛事，综测加分明确，但会占用整学期。",
+                  "deadline": "",
+                  "official_url": "https://cy.ncss.cn/"
+                }
+              },
+              {
+                "id": "baoyan-y2-icpc",
+                "contest_id": "icpc",
+                "title": "ICPC 国际大学生程序设计竞赛",
+                "short": "ICPC",
+                "role": "加分",
+                "spans": [
+                  [
+                    9,
+                    11
+                  ]
+                ],
+                "window_text": "9—11 月",
+                "target_year": 2027,
+                "why": "区域赛牌子是保研面试里最常被追问的硬牌之一。",
+                "caution": "",
+                "category": "algo",
+                "cycle": "每年一届：网络赛 8—9 月 → 亚洲区域赛 9 月底—11 月 → EC Final 12 月 → World Finals 次年 4—6 月。常规周期（以官网当年通知为准）",
+                "official_url": "https://icpc.global/",
+                "plan_payload": {
+                  "contest_key": "icpc",
+                  "title": "ICPC 国际大学生程序设计竞赛",
+                  "category": "algo",
+                  "status": "观望",
+                  "target_year": 2027,
+                  "teammates": "",
+                  "notes": "路线图 · 国内顶尖保研轨 · 大二：区域赛牌子是保研面试里最常被追问的硬牌之一。",
+                  "deadline": "",
+                  "official_url": "https://icpc.global/"
+                }
+              },
+              {
+                "id": "baoyan-y2-ccpc",
+                "contest_id": "ccpc",
+                "title": "CCPC 中国大学生程序设计竞赛",
+                "short": "CCPC",
+                "role": "加分",
+                "spans": [
+                  [
+                    9,
+                    9
+                  ],
+                  [
+                    11,
+                    12
+                  ]
+                ],
+                "window_text": "9 月、11—12 月",
+                "target_year": 2027,
+                "why": "名额比 ICPC 更友好，赛制同源。",
+                "caution": "",
+                "category": "algo",
+                "cycle": "每年一届：网络赛与区域赛多在 9—12 月，国赛（CCPC Final）常在 12 月前后。常规周期（以官网当年通知为准）",
+                "official_url": "https://ccpc.io/",
+                "plan_payload": {
+                  "contest_key": "ccpc",
+                  "title": "CCPC 中国大学生程序设计竞赛",
+                  "category": "algo",
+                  "status": "观望",
+                  "target_year": 2027,
+                  "teammates": "",
+                  "notes": "路线图 · 国内顶尖保研轨 · 大二：名额比 ICPC 更友好，赛制同源。",
+                  "deadline": "",
+                  "official_url": "https://ccpc.io/"
+                }
+              }
+            ]
+          },
+          {
+            "key": "y3",
+            "label": "大三",
+            "span": "2028–2029",
+            "start_year": 2028,
+            "focus": "冲刺省赛国赛与夏令营",
+            "windows": [
+              {
+                "label": "大挑省赛推进",
+                "spans": [
+                  [
+                    3,
+                    5
+                  ]
+                ],
+                "note": "2029 年省赛多在春季，以官网当年通知为准"
+              },
+              {
+                "label": "保研夏令营",
+                "spans": [
+                  [
+                    6,
+                    7
+                  ]
+                ],
+                "note": "以目标院校当年通知为准"
+              },
+              {
+                "label": "预推免",
+                "spans": [
+                  [
+                    9,
+                    9
+                  ]
+                ],
+                "note": "以目标院校当年通知为准"
+              },
+              {
+                "label": "CUMCM / ICPC 赛期",
+                "spans": [
+                  [
+                    9,
+                    9
+                  ],
+                  [
+                    10,
+                    11
+                  ]
+                ],
+                "note": "CUMCM 常规 9 月，ICPC 区域赛多在 9—11 月，以官网当年通知为准"
+              }
+            ],
+            "pitfalls": [
+              {
+                "label": "期末考试周",
+                "spans": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    6,
+                    6
+                  ]
+                ],
+                "note": "多在 1 月与 6 月下旬，以本校教务通知为准"
+              },
+              {
+                "label": "大创结题",
+                "spans": [
+                  [
+                    9,
+                    11
+                  ]
+                ],
+                "note": "多在秋季，以本校大创系统通知为准"
+              }
+            ],
+            "nodes": [
+              {
+                "id": "baoyan-y3-da",
+                "contest_id": "tiaozhanbei-da",
+                "title": "“挑战杯”全国大学生课外学术科技作品竞赛（大挑）",
+                "short": "大挑",
+                "role": "核心",
+                "spans": [
+                  [
+                    3,
+                    5
+                  ]
+                ],
+                "window_text": "3—5 月",
+                "target_year": 2029,
+                "why": "2029 年省赛多在春季；全国赛在当年秋（进入大四上）。",
+                "caution": "全国赛时间晚于夏令营与预推免，保研加分窗口以本校综测细则为准，别把它当保研主力。",
+                "category": "comprehensive",
+                "cycle": "每两年一届，逢奇数年办全国赛；校赛常在赛前一年秋季启动。常规周期（以官网当年通知为准）",
+                "official_url": "https://www.tiaozhanbei.net/",
+                "plan_payload": {
+                  "contest_key": "tiaozhanbei-da",
+                  "title": "“挑战杯”全国大学生课外学术科技作品竞赛（大挑）",
+                  "category": "comprehensive",
+                  "status": "观望",
+                  "target_year": 2029,
+                  "teammates": "",
+                  "notes": "路线图 · 国内顶尖保研轨 · 大三：2029 年省赛多在春季；全国赛在当年秋（进入大四上）。（提醒：全国赛时间晚于夏令营与预推免，保研加分窗口以本校综测细则为准，别把它当保研主力。）",
+                  "deadline": "",
+                  "official_url": "https://www.tiaozhanbei.net/"
+                }
+              },
+              {
+                "id": "baoyan-y3-camp",
+                "contest_id": null,
+                "title": "保研夏令营 / 预推免",
+                "short": "夏令营 / 预推免",
+                "role": "主线",
+                "spans": [
+                  [
+                    6,
+                    7
+                  ],
+                  [
+                    9,
+                    9
+                  ]
+                ],
+                "window_text": "6—7 月、9 月",
+                "target_year": 2029,
+                "why": "大三下 6—7 月夏令营、9 月预推免是保研主战场，材料与面试要提前准备。",
+                "caution": "以目标院校当年通知为准。",
+                "category": "",
+                "cycle": "",
+                "official_url": "",
+                "plan_payload": {
+                  "contest_key": "roadmap:baoyan-y3-camp",
+                  "title": "保研夏令营 / 预推免",
+                  "category": "",
+                  "status": "观望",
+                  "target_year": 2029,
+                  "teammates": "",
+                  "notes": "路线图 · 国内顶尖保研轨 · 大三：大三下 6—7 月夏令营、9 月预推免是保研主战场，材料与面试要提前准备。（提醒：以目标院校当年通知为准。）",
+                  "deadline": "",
+                  "official_url": ""
+                }
+              },
+              {
+                "id": "baoyan-y3-cumcm",
+                "contest_id": "cumcm",
+                "title": "全国大学生数学建模竞赛（CUMCM）",
+                "short": "国赛数模",
+                "role": "核心",
+                "spans": [
+                  [
+                    9,
+                    9
+                  ]
+                ],
+                "window_text": "9 月",
+                "target_year": 2028,
+                "why": "最后一次以本科生身份冲国奖数模的机会。",
+                "caution": "",
+                "category": "math",
+                "cycle": "每年一届，固定 9 月（多为 9 月第二个周四 18:00 起连续 72 小时）；报名经学校教务统一报赛区。常规周期（以官网当年通知为准）",
+                "official_url": "https://www.mcm.edu.cn/",
+                "plan_payload": {
+                  "contest_key": "cumcm",
+                  "title": "全国大学生数学建模竞赛（CUMCM）",
+                  "category": "math",
+                  "status": "观望",
+                  "target_year": 2028,
+                  "teammates": "",
+                  "notes": "路线图 · 国内顶尖保研轨 · 大三：最后一次以本科生身份冲国奖数模的机会。",
+                  "deadline": "",
+                  "official_url": "https://www.mcm.edu.cn/"
+                }
+              },
+              {
+                "id": "baoyan-y3-icpc",
+                "contest_id": "icpc",
+                "title": "ICPC 国际大学生程序设计竞赛",
+                "short": "ICPC",
+                "role": "核心",
+                "spans": [
+                  [
+                    9,
+                    11
+                  ]
+                ],
+                "window_text": "9—11 月",
+                "target_year": 2028,
+                "why": "区域赛牌子在夏令营面试里仍然好用。",
+                "caution": "",
+                "category": "algo",
+                "cycle": "每年一届：网络赛 8—9 月 → 亚洲区域赛 9 月底—11 月 → EC Final 12 月 → World Finals 次年 4—6 月。常规周期（以官网当年通知为准）",
+                "official_url": "https://icpc.global/",
+                "plan_payload": {
+                  "contest_key": "icpc",
+                  "title": "ICPC 国际大学生程序设计竞赛",
+                  "category": "algo",
+                  "status": "观望",
+                  "target_year": 2028,
+                  "teammates": "",
+                  "notes": "路线图 · 国内顶尖保研轨 · 大三：区域赛牌子在夏令营面试里仍然好用。",
+                  "deadline": "",
+                  "official_url": "https://icpc.global/"
+                }
+              }
+            ]
+          },
+          {
+            "key": "y4",
+            "label": "大四",
+            "span": "2029–2030",
+            "start_year": 2029,
+            "focus": "预推免收口与毕业",
+            "windows": [
+              {
+                "label": "预推免 / 复试",
+                "spans": [
+                  [
+                    9,
+                    11
+                  ]
+                ],
+                "note": "以目标院校当年通知为准"
+              },
+              {
+                "label": "毕业设计",
+                "spans": [
+                  [
+                    3,
+                    6
+                  ]
+                ],
+                "note": "以本校毕业设计安排为准"
+              }
+            ],
+            "pitfalls": [
+              {
+                "label": "毕业设计 / 答辩",
+                "spans": [
+                  [
+                    3,
+                    6
+                  ]
+                ],
+                "note": "以本校毕业设计安排为准"
+              },
+              {
+                "label": "期末考试周",
+                "spans": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    6,
+                    6
+                  ]
+                ],
+                "note": "多在 1 月与 6 月下旬，以本校教务通知为准"
+              }
+            ],
+            "nodes": [
+              {
+                "id": "baoyan-y4-admit",
+                "contest_id": null,
+                "title": "预推免 / 复试",
+                "short": "预推免 / 复试",
+                "role": "主线",
+                "spans": [
+                  [
+                    9,
+                    11
+                  ]
+                ],
+                "window_text": "9—11 月",
+                "target_year": 2029,
+                "why": "9 月预推免与各校复试是最后窗口，材料要随时能拿出手。",
+                "caution": "",
+                "category": "",
+                "cycle": "",
+                "official_url": "",
+                "plan_payload": {
+                  "contest_key": "roadmap:baoyan-y4-admit",
+                  "title": "预推免 / 复试",
+                  "category": "",
+                  "status": "观望",
+                  "target_year": 2029,
+                  "teammates": "",
+                  "notes": "路线图 · 国内顶尖保研轨 · 大四：9 月预推免与各校复试是最后窗口，材料要随时能拿出手。",
+                  "deadline": "",
+                  "official_url": ""
+                }
+              },
+              {
+                "id": "baoyan-y4-thesis",
+                "contest_id": null,
+                "title": "毕业设计",
+                "short": "毕业设计",
+                "role": "主线",
+                "spans": [
+                  [
+                    3,
+                    6
+                  ]
+                ],
+                "window_text": "3—6 月",
+                "target_year": 2030,
+                "why": "毕业设计是本科阶段的收口作品，别敷衍。",
+                "caution": "",
+                "category": "",
+                "cycle": "",
+                "official_url": "",
+                "plan_payload": {
+                  "contest_key": "roadmap:baoyan-y4-thesis",
+                  "title": "毕业设计",
+                  "category": "",
+                  "status": "观望",
+                  "target_year": 2030,
+                  "teammates": "",
+                  "notes": "路线图 · 国内顶尖保研轨 · 大四：毕业设计是本科阶段的收口作品，别敷衍。",
+                  "deadline": "",
+                  "official_url": ""
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "statuses": [
+      "观望",
+      "组队中",
+      "备赛中",
+      "已报名",
+      "已完赛"
+    ],
+    "target_years": [
+      2027,
+      2028,
+      2029
+    ]
+  }
+}
