@@ -6,11 +6,15 @@
   }
   window.__contestRadarBooted = true;
 
+  var core = window.ContestRadarCore;
+
   var state = {
     mode: "api",
     catalog: [],
     meta: null,
     live: null,
+    liveRaw: null,
+    conflictWindow: core.defaultWindow(),
     plans: [],
     custom: [],
     sources: [],
@@ -30,12 +34,17 @@
   var SNAPSHOT_URL = "./data/snapshot.json";
   var STORE_PLANS = "contest-radar-plans";
   var STORE_CUSTOM = "contest-radar-custom";
+  var STORE_WINDOW = "contest-radar-conflict-window";
   var POSTER_WIDTH = 1080;
   var POSTER_HEIGHT = 1350;
-  var POSTER_INK = "#17130f";
-  var POSTER_CORAL = "#FF4D4F";
-  var POSTER_LEMON = "#FFE14D";
-  var POSTER_PAPER = "#fffdf5";
+  var POSTER_PAPER = "#F5F3EF";
+  var POSTER_CARD = "#FFFFFF";
+  var POSTER_INK = "#171B21";
+  var POSTER_MUTED = "#4E5663";
+  var POSTER_CLAY = "#C2412D";
+  var POSTER_SLATE = "#2B4C7E";
+  var POSTER_GRID = "#E6E1D7";
+  var POSTER_GOLD = "#F2C879";
   var POSTER_FONT = '"PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif';
 
   var FEEDBACK_ISSUES_URL = "https://github.com/2687386380-afk/contest-radar/issues";
@@ -270,7 +279,7 @@
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     var button = $("theme-toggle");
-    button.textContent = theme === "sun" ? "切换 Night Pop" : "切换 Sun Pop";
+    button.textContent = theme === "sun" ? "切换 Night Ops" : "切换 Tactical Paper";
     try {
       window.localStorage.setItem("contest-radar-theme", theme);
     } catch (err) {
@@ -440,7 +449,8 @@
       el("ol", { class: "help-steps" }, [
         el("li", { text: "查看实时 Codeforces 赛程，自动标注周六 10:00–18:00 课程冲突预警。" }),
         el("li", { text: "浏览 23 项权威竞赛图谱与大学四年三轨路线图。" }),
-        el("li", { text: "一键生成 1080×1350 波普「找队友海报」PNG；公网版每 6 小时自动更新。" })
+        el("li", { text: "一键生成 1080×1350 杂志风「找队友海报」PNG；公网版每 6 小时自动更新。" }),
+        el("li", { text: "每场即将开始的赛程都能一键导出 .ics 日历文件；不可用时段可以改成你自己的课程时间。" })
       ])
     ]));
     body.appendChild(helpSection("开源与定位", [
@@ -696,27 +706,41 @@
 
     if (item.conflict) {
       body.push(el("p", { class: "conflict" }, [
-        el("span", { class: "conflict-tag", text: "课程冲突预警" }),
-        el("span", { text: " 与 " + item.conflict_window + " 固定课程时段重叠" })
+        el("span", { class: "conflict-tag", text: "冲突预警" }),
+        el("span", { text: " 与 " + item.conflict_window + " 个人不可用时段重叠" })
       ]));
     }
 
-    body.push(el("div", { class: "card-actions" }, [
-      externalLink("官方赛页", item.url),
-      el("button", {
-        class: "btn btn-ghost",
+    var actions = [
+      externalLink("官方赛页", item.url)
+    ];
+
+    if (showCountdown && core.canExportIcs(item)) {
+      actions.push(el("button", {
+        class: "btn btn-ics",
         type: "button",
-        text: "加入规划",
+        text: "加入日历 (.ics)",
         onclick: function () {
-          addPlan({
-            contest_key: item.key,
-            title: item.title,
-            category: "algo",
-            official_url: item.url
-          });
+          downloadIcs(item);
         }
-      })
-    ]));
+      }));
+    }
+
+    actions.push(el("button", {
+      class: "btn btn-ghost",
+      type: "button",
+      text: "加入规划",
+      onclick: function () {
+        addPlan({
+          contest_key: item.key,
+          title: item.title,
+          category: "algo",
+          official_url: item.url
+        });
+      }
+    }));
+
+    body.push(el("div", { class: "card-actions" }, actions));
 
     return el("article", { class: item.conflict ? "card card-conflict" : "card" },
       [el("header", { class: "card-head" }, head)].concat(body));
@@ -772,46 +796,162 @@
   }
 
   function renderLive(payload) {
-    state.live = payload;
-    var updated = new Date(payload.generated_at * 1000);
+    state.liveRaw = payload;
+    drawLive(core.applyConflictWindow(payload, state.conflictWindow));
+    if (payload.errors && payload.errors.length) {
+      toast("部分数据源失败：" + payload.errors.join("；"), "warn");
+    }
+  }
+
+  function redrawLive() {
+    if (state.liveRaw) {
+      drawLive(core.applyConflictWindow(state.liveRaw, state.conflictWindow));
+    }
+  }
+
+  function drawLive(view) {
+    state.live = view;
+    var updated = new Date(view.generated_at * 1000);
     $("live-status").textContent =
       "最近同步 " + updated.toLocaleString("zh-CN") +
-      (payload.snapshot ? "（静态快照）" : payload.cached ? "（缓存）" : "（实时）");
-    renderSourcesReport(payload);
+      (view.snapshot ? "（静态快照）" : view.cached ? "（缓存）" : "（实时）");
+    renderSourcesReport(view);
 
     var upcomingBox = $("live-upcoming");
     clear(upcomingBox);
-    $("live-upcoming-count").textContent = String(payload.upcoming.length);
-    if (!payload.upcoming.length) {
+    $("live-upcoming-count").textContent = String(view.upcoming.length);
+    if (!view.upcoming.length) {
       upcomingBox.appendChild(emptyState("暂无即将开始的比赛。"));
     }
-    payload.upcoming.forEach(function (item) {
+    view.upcoming.forEach(function (item) {
       upcomingBox.appendChild(liveCard(item, true));
     });
 
     var recentBox = $("live-recent");
     clear(recentBox);
-    $("live-recent-count").textContent = String(payload.recent.length);
-    if (!payload.recent.length) {
+    $("live-recent-count").textContent = String(view.recent.length);
+    if (!view.recent.length) {
       recentBox.appendChild(emptyState("暂无近期已结束的比赛。"));
     }
-    payload.recent.forEach(function (item) {
+    view.recent.forEach(function (item) {
       recentBox.appendChild(liveCard(item, false));
     });
 
     var undatedBox = $("live-undated");
     clear(undatedBox);
-    $("live-undated-count").textContent = String(payload.undated.length);
-    if (!payload.undated.length) {
+    $("live-undated-count").textContent = String(view.undated.length);
+    if (!view.undated.length) {
       undatedBox.appendChild(emptyState("当前没有待确认条目。"));
     }
-    payload.undated.forEach(function (item) {
+    view.undated.forEach(function (item) {
       undatedBox.appendChild(feedCard(item));
     });
+  }
 
-    if (payload.errors && payload.errors.length) {
-      toast("部分数据源失败：" + payload.errors.join("；"), "warn");
+  // ---------- 个人不可用时段 ----------
+
+  function loadConflictWindow() {
+    var stored = null;
+    try {
+      stored = JSON.parse(window.localStorage.getItem(STORE_WINDOW));
+    } catch (err) {
+      stored = null;
     }
+    var parsed = core.normalizeWindow(stored);
+    state.conflictWindow = parsed || core.defaultWindow();
+  }
+
+  function saveConflictWindow(slot) {
+    try {
+      window.localStorage.setItem(STORE_WINDOW, JSON.stringify(slot));
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function syncWindowForm() {
+    var slot = state.conflictWindow;
+    core.WEEKDAYS.forEach(function (name, index) {
+      var box = $("conflict-day-" + index);
+      box.checked = slot.days.indexOf(index) !== -1;
+    });
+    $("conflict-start").value = String(slot.start);
+    $("conflict-end").value = String(slot.end);
+    $("conflict-summary").textContent = core.windowLabel(slot);
+  }
+
+  function readWindowForm() {
+    var days = [];
+    core.WEEKDAYS.forEach(function (name, index) {
+      if ($("conflict-day-" + index).checked) {
+        days.push(index);
+      }
+    });
+    return core.normalizeWindow({
+      days: days,
+      start: parseInt($("conflict-start").value, 10),
+      end: parseInt($("conflict-end").value, 10)
+    });
+  }
+
+  function applyWindowForm() {
+    var next = readWindowForm();
+    if (!next) {
+      toast("至少勾选一天，且开始小时必须早于结束小时", "warn");
+      syncWindowForm();
+      return;
+    }
+    state.conflictWindow = next;
+    saveConflictWindow(next);
+    syncWindowForm();
+    redrawLive();
+    toast("冲突预警已按 " + core.windowLabel(next) + " 重算");
+  }
+
+  function initConflictSettings() {
+    loadConflictWindow();
+    var startSelect = $("conflict-start");
+    var endSelect = $("conflict-end");
+    for (var hour = 0; hour <= 23; hour += 1) {
+      startSelect.appendChild(el("option", {
+        value: String(hour),
+        text: (hour < 10 ? "0" + hour : hour) + ":00"
+      }));
+    }
+    for (var endHour = 1; endHour <= 24; endHour += 1) {
+      endSelect.appendChild(el("option", {
+        value: String(endHour),
+        text: (endHour < 10 ? "0" + endHour : endHour) + ":00"
+      }));
+    }
+    syncWindowForm();
+
+    core.WEEKDAYS.forEach(function (name, index) {
+      $("conflict-day-" + index).addEventListener("change", applyWindowForm);
+    });
+    startSelect.addEventListener("change", applyWindowForm);
+    endSelect.addEventListener("change", applyWindowForm);
+    $("btn-conflict-reset").addEventListener("click", function () {
+      state.conflictWindow = core.defaultWindow();
+      saveConflictWindow(state.conflictWindow);
+      syncWindowForm();
+      redrawLive();
+      toast("已恢复默认时段：" + core.windowLabel(state.conflictWindow));
+    });
+  }
+
+  // ---------- 单场赛程导出 .ics ----------
+
+  function downloadIcs(item) {
+    var text = core.buildIcs(item, Math.floor(Date.now() / 1000));
+    if (!text) {
+      toast("该赛程没有明确的起止时间，不能导出日历", "warn");
+      return;
+    }
+    downloadBlob(new Blob([text], { type: "text/calendar;charset=utf-8" }),
+      core.icsFileName(item));
+    toast("已导出 .ics，双击即可导入系统日历");
   }
 
   function fetchSnapshot() {
@@ -1547,6 +1687,22 @@
     });
     cursor += 22;
 
+    // 战术标尺：按月细刻度，每季度一根主刻度
+    group.appendChild(svgEl("rect", {
+      x: x + pad, y: cursor, width: inner, height: 1.5, class: "rm-ruler"
+    }));
+    state.roadmap.month_order.forEach(function (month, index) {
+      var major = index % 3 === 0;
+      group.appendChild(svgEl("rect", {
+        x: x + pad + index * cell,
+        y: cursor,
+        width: 1.5,
+        height: major ? 10 : 5,
+        class: major ? "rm-tick rm-tick-major" : "rm-tick"
+      }));
+    });
+    cursor += 16;
+
     var lanes = [];
     year.nodes.forEach(function (node) {
       var span = node.spans[0];
@@ -1776,50 +1932,23 @@
     return true;
   }
 
-  function roundRectPath(ctx, x, y, width, height, radius) {
+  function posterCorners(ctx, x, y, width, height) {
+    var length = 28;
+    ctx.strokeStyle = POSTER_CLAY;
+    ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(x + radius, y);
-    ctx.lineTo(x + width - radius, y);
-    ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
-    ctx.lineTo(x + width, y + height - radius);
-    ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
-    ctx.lineTo(x + radius, y + height);
-    ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
-    ctx.lineTo(x, y + radius);
-    ctx.quadraticCurveTo(x, y, x + radius, y);
-    ctx.closePath();
-  }
-
-  function posterBlock(ctx, x, y, width, height, fill, radius) {
-    ctx.fillStyle = POSTER_INK;
-    roundRectPath(ctx, x + 10, y + 10, width, height, radius);
-    ctx.fill();
-    ctx.fillStyle = fill;
-    roundRectPath(ctx, x, y, width, height, radius);
-    ctx.fill();
-    ctx.lineWidth = 8;
-    ctx.strokeStyle = POSTER_INK;
-    ctx.stroke();
-  }
-
-  function posterStar(ctx, cx, cy, outer, inner, fill) {
-    ctx.beginPath();
-    for (var i = 0; i < 10; i += 1) {
-      var radius = i % 2 === 0 ? outer : inner;
-      var angle = (Math.PI / 5) * i - Math.PI / 2;
-      var x = cx + Math.cos(angle) * radius;
-      var y = cy + Math.sin(angle) * radius;
-      if (i === 0) {
-        ctx.moveTo(x, y);
-      } else {
-        ctx.lineTo(x, y);
-      }
-    }
-    ctx.closePath();
-    ctx.fillStyle = fill;
-    ctx.fill();
-    ctx.lineWidth = 6;
-    ctx.strokeStyle = POSTER_INK;
+    ctx.moveTo(x, y + length);
+    ctx.lineTo(x, y);
+    ctx.lineTo(x + length, y);
+    ctx.moveTo(x + width - length, y);
+    ctx.lineTo(x + width, y);
+    ctx.lineTo(x + width, y + length);
+    ctx.moveTo(x + width, y + height - length);
+    ctx.lineTo(x + width, y + height);
+    ctx.lineTo(x + width - length, y + height);
+    ctx.moveTo(x + length, y + height);
+    ctx.lineTo(x, y + height);
+    ctx.lineTo(x, y + height - length);
     ctx.stroke();
   }
 
@@ -1851,18 +1980,25 @@
       lines = lines.slice(0, maxLines);
       lines[maxLines - 1] = lines[maxLines - 1] + "…";
     }
-    var height = 92 + lines.length * lineHeight + 26;
-    posterBlock(ctx, 90, y, 900, height, POSTER_PAPER, 24);
+    var height = 64 + lines.length * lineHeight + 22;
+    ctx.fillStyle = POSTER_CARD;
+    ctx.fillRect(90, y, 900, height);
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = POSTER_INK;
+    ctx.strokeRect(90, y, 900, height);
+    ctx.fillStyle = POSTER_CLAY;
+    ctx.fillRect(90, y, 6, height);
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = POSTER_SLATE;
+    ctx.font = "800 26px " + POSTER_FONT;
+    ctx.fillText(label, 134, y + 44);
     ctx.fillStyle = POSTER_INK;
-    ctx.font = "800 32px " + POSTER_FONT;
-    ctx.fillText(label, 134, y + 58);
     ctx.font = bodyFont;
     lines.forEach(function (line, index) {
-      ctx.fillText(line, 134, y + 62 + (index + 1) * lineHeight);
+      ctx.fillText(line, 134, y + 64 + Math.round(fontSize * 0.9) + index * lineHeight);
     });
-    return y + height + 24;
+    return y + height + 20;
   }
 
   function drawPoster() {
@@ -1877,54 +2013,64 @@
     var note = $("poster-note").value.trim();
     var reach = note ? (contact + " · " + note) : contact;
 
-    ctx.fillStyle = POSTER_CORAL;
+    // 温润米灰纸 + 沙盘网格
+    ctx.fillStyle = POSTER_PAPER;
     ctx.fillRect(0, 0, POSTER_WIDTH, POSTER_HEIGHT);
-    ctx.fillStyle = "rgba(23, 19, 15, 0.10)";
-    for (var row = 0; row < 34; row += 1) {
-      for (var col = 0; col < 27; col += 1) {
-        ctx.beginPath();
-        ctx.arc(col * 40 + 20, row * 40 + 20, 2 + ((row + col) % 4), 0, Math.PI * 2);
-        ctx.fill();
-      }
+    ctx.strokeStyle = POSTER_GRID;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (var gx = 0; gx <= POSTER_WIDTH; gx += 40) {
+      ctx.moveTo(gx + 0.5, 0);
+      ctx.lineTo(gx + 0.5, POSTER_HEIGHT);
     }
-
-    ctx.lineWidth = 10;
-    ctx.strokeStyle = POSTER_INK;
-    roundRectPath(ctx, 36, 36, POSTER_WIDTH - 72, POSTER_HEIGHT - 72, 40);
+    for (var gy = 0; gy <= POSTER_HEIGHT; gy += 40) {
+      ctx.moveTo(0, gy + 0.5);
+      ctx.lineTo(POSTER_WIDTH, gy + 0.5);
+    }
     ctx.stroke();
 
-    posterStar(ctx, 130, 1262, 44, 18, POSTER_LEMON);
-    posterStar(ctx, 950, 1262, 44, 18, POSTER_LEMON);
+    // 1.5px 精密标尺框 + 四角定位角标
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = POSTER_INK;
+    ctx.strokeRect(40, 40, POSTER_WIDTH - 80, POSTER_HEIGHT - 80);
+    posterCorners(ctx, 40, 40, POSTER_WIDTH - 80, POSTER_HEIGHT - 80);
 
-    ctx.save();
-    ctx.translate(POSTER_WIDTH / 2, 190);
-    ctx.rotate(-0.04);
-    posterBlock(ctx, -410, -90, 820, 180, POSTER_LEMON, 28);
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.font = "900 130px " + POSTER_FONT;
-    ctx.fillStyle = POSTER_PAPER;
-    ctx.fillText("找队友", 8, 14);
-    ctx.fillStyle = POSTER_INK;
-    ctx.fillText("找队友", 0, 6);
-    ctx.restore();
-
-    posterBlock(ctx, 90, 300, 900, 84, POSTER_PAPER, 18);
+    // 陶土朱红主标题块
+    ctx.fillStyle = POSTER_CLAY;
+    ctx.fillRect(90, 90, 900, 300);
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
-    ctx.fillStyle = POSTER_INK;
-    ctx.font = "800 38px " + POSTER_FONT;
-    ctx.fillText("CONTEST RADAR · 竞赛雷达组队卡", 134, 356);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "800 30px " + POSTER_FONT;
+    ctx.fillText("CONTEST RADAR · 竞赛雷达", 134, 152);
+    ctx.font = "900 150px " + POSTER_FONT;
+    ctx.fillText("找队友", 128, 322);
+    ctx.fillStyle = POSTER_GOLD;
+    ctx.fillRect(134, 348, 160, 6);
 
-    var cursor = 414;
+    // 石板蓝战术标尺
+    ctx.fillStyle = POSTER_SLATE;
+    ctx.fillRect(90, 410, 900, 76);
+    ctx.fillStyle = "#FFFFFF";
+    for (var tick = 0; tick <= 60; tick += 1) {
+      var major = tick % 5 === 0;
+      ctx.fillRect(90 + tick * 15, major ? 410 : 418, 1.5, major ? 22 : 14);
+    }
+    ctx.font = "800 30px " + POSTER_FONT;
+    ctx.textAlign = "left";
+    ctx.fillText("竞赛雷达 · 组队卡", 134, 470);
+    ctx.textAlign = "right";
+    ctx.fillText("TEAM UP", 946, 470);
+
+    var cursor = 520;
     cursor = posterSection(ctx, cursor, "目标赛事", contest, 56, 2);
     cursor = posterSection(ctx, cursor, "分工缺口", gap, 64, 2);
     posterSection(ctx, cursor, "联系方式 / 备注", reach, 42, 2);
 
     ctx.textAlign = "center";
-    ctx.font = "700 26px " + POSTER_FONT;
-    ctx.fillStyle = POSTER_INK;
-    ctx.fillText("Contest Radar · 竞赛雷达｜具体时间一律以官网当年通知为准", POSTER_WIDTH / 2, 1288);
+    ctx.font = "700 24px " + POSTER_FONT;
+    ctx.fillStyle = POSTER_MUTED;
+    ctx.fillText("Contest Radar · 竞赛雷达｜具体时间一律以官网当年通知为准", POSTER_WIDTH / 2, 1276);
   }
 
   function posterFileName(title) {
@@ -2023,6 +2169,7 @@
     initShortcuts();
     initHelp();
     initPoster();
+    initConflictSettings();
 
     $("btn-refresh-live").addEventListener("click", function () {
       loadLive(true);

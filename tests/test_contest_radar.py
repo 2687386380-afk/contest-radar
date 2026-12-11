@@ -8,7 +8,9 @@ import http.client
 import io
 import json
 import re
+import shutil
 import ssl
+import subprocess
 import sys
 import tempfile
 import threading
@@ -16,7 +18,7 @@ import time
 import unittest
 import urllib.error
 import urllib.parse
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -38,6 +40,10 @@ import export_snapshot  # noqa: E402
 
 STATIC_DIR = ROOT / "static"
 WORKFLOW_PATH = ROOT / ".github" / "workflows" / "update-contest-radar.yml"
+CORE_JS_PATH = STATIC_DIR / "core.js"
+CORE_HARNESS_PATH = ROOT / "tests" / "js" / "core_harness.js"
+AUDIT_DOC_PATH = ROOT / "docs" / "COMPETITIVE_AUDIT.md"
+CSCRIPT = shutil.which("cscript")
 
 _JS_REGEX_PREFIX = "(,=:[!&|?{};"
 
@@ -1604,11 +1610,12 @@ class TestSnapshotExport(unittest.TestCase):
 
 
 class TestFavicon(unittest.TestCase):
-    """珊瑚朱红奖杯专属内联 SVG Favicon。"""
+    """陶土朱红底 + 纯白奖杯轮廓的内联 SVG Favicon。"""
 
     @classmethod
     def setUpClass(cls):
         cls.html = (STATIC_DIR / "index.html").read_text(encoding="utf-8")
+        cls.css = (STATIC_DIR / "style.css").read_text(encoding="utf-8")
         match = re.search(r'<link rel="icon"[^>]*href="([^"]+)"', cls.html)
         if match is None:
             raise AssertionError("index.html 缺少 <link rel=\"icon\">")
@@ -1621,29 +1628,39 @@ class TestFavicon(unittest.TestCase):
         self.assertIn("</svg>", self.svg)
         self.assertNotIn("http://", self.href, "命名空间 URI 必须编码，不能出现在 HTML 里")
 
-    def test_favicon_uses_coral_base_with_thick_ink_outline(self):
+    def test_favicon_uses_clay_base_with_white_outline(self):
         upper = self.svg.upper()
-        self.assertIn("#FF4D4F", upper)
-        self.assertIn("#17130F", upper)
+        self.assertIn("#C2412D", upper)
+        self.assertIn("#FFFFFF", upper)
         self.assertRegex(self.svg, r"rx=['\"]\d+['\"]")
-        self.assertRegex(self.svg, r"stroke-width=['\"]2['\"]")
+        self.assertRegex(self.svg, r"stroke-width=['\"]3['\"]")
 
-    def test_favicon_carries_a_lemon_trophy_symbol(self):
-        self.assertIn("#FFE14D", self.svg.upper())
+    def test_favicon_carries_a_trophy_outline_with_warm_gold_base(self):
+        self.assertIn("#F2C879", self.svg.upper())
         self.assertGreaterEqual(self.svg.count("<path"), 3)
 
     def test_brand_mark_shows_the_same_icon(self):
         self.assertIn('class="brand-icon"', self.html)
-        self.assertIn("#FF4D4F", self.html)
+        self.assertIn("#C2412D", self.html)
+
+    def test_icon_base_colour_is_the_page_primary_colour(self):
+        """图标底色必须与浅色主题主色 token 完全同源。"""
+        block = re.search(r'\[data-theme="sun"\]\s*\{([^}]*)\}', self.css)
+        self.assertIsNotNone(block, "样式表缺少 sun 主题块")
+        token = re.search(r"--clay\s*:\s*(#[0-9A-Fa-f]{6})\s*;", block.group(1))
+        self.assertIsNotNone(token, "样式表缺少 --clay 主色 token")
+        self.assertIn(token.group(1).upper(), self.svg.upper())
+        self.assertIn(token.group(1).upper(), self.html.upper())
 
 
 class TestTeammatePoster(unittest.TestCase):
-    """波普「竞赛找队友海报」PNG 导出契约。"""
+    """「温润米灰纸 + 陶土朱红标题块 + 石板蓝标尺」找队友海报 PNG 导出契约。"""
 
     @classmethod
     def setUpClass(cls):
         cls.html = (STATIC_DIR / "index.html").read_text(encoding="utf-8")
         cls.js = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        cls.css = (STATIC_DIR / "style.css").read_text(encoding="utf-8")
         cls.html_ids = set(re.findall(r'id="([^"]+)"', cls.html))
 
     def test_poster_modal_exists(self):
@@ -1675,6 +1692,21 @@ class TestTeammatePoster(unittest.TestCase):
 
     def test_escape_closes_the_poster_modal(self):
         self.assertIn("closePoster()", self.js)
+
+    def test_poster_palette_is_the_page_palette(self):
+        """海报色板必须与浅色主题 token 同源，不允许另起一套颜色。"""
+        block = re.search(r'\[data-theme="sun"\]\s*\{([^}]*)\}', self.css)
+        self.assertIsNotNone(block, "样式表缺少 sun 主题块")
+        tokens = dict((key.strip(), value.strip())
+                      for key, value in re.findall(r"(--[\w-]+)\s*:\s*([^;]+);", block.group(1)))
+        for const, token in (("POSTER_PAPER", "--bg"), ("POSTER_INK", "--ink"),
+                             ("POSTER_MUTED", "--muted"), ("POSTER_CLAY", "--clay"),
+                             ("POSTER_SLATE", "--slate"), ("POSTER_GRID", "--grid")):
+            with self.subTest(const=const):
+                match = re.search(const + r'\s*=\s*"(#[0-9A-Fa-f]{6})"', self.js)
+                self.assertIsNotNone(match, "app.js 缺少 %s" % const)
+                self.assertEqual(match.group(1).lower(), tokens[token].lower(),
+                                 "%s 必须等于 %s" % (const, token))
 
 
 class TestStaticSnapshotFallback(unittest.TestCase):
@@ -1837,6 +1869,476 @@ class TestReadmeFeedbackGuide(unittest.TestCase):
         head, _, _ = self.text.partition("## 启动")
         self.assertIn("反馈渠道", head)
         self.assertIn("? 说明 & 反馈", head)
+
+
+class TestReadmeCover(unittest.TestCase):
+    """高颜值开源仓库封面：公网地址、竞品差异表、两步本地运行、反馈渠道。"""
+
+    PUBLIC_URL = "https://2687386380-afk.github.io/contest-radar/"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.text = (ROOT / "README.md").read_text(encoding="utf-8")
+        cls.head, _, cls.rest = cls.text.partition("## 启动")
+
+    def test_public_url_is_prominent_at_the_top(self):
+        self.assertIn(self.PUBLIC_URL, self.head)
+        self.assertLess(self.head.index(self.PUBLIC_URL), 1200,
+                        "公网地址必须出现在封面顶部")
+
+    def test_two_step_local_run_is_shown(self):
+        self.assertIn("python server.py", self.head)
+        self.assertIn("http://127.0.0.1:8099", self.head)
+
+    def test_competitive_table_lists_the_benchmarks(self):
+        self.assertIn("| 能力 |", self.head)
+        for name in ("CLIST.by", "Codeforces", "高校"):
+            with self.subTest(name=name):
+                self.assertIn(name, self.head)
+
+    def test_new_capabilities_are_documented(self):
+        self.assertIn(".ics", self.text)
+        self.assertIn("不可用时段", self.text)
+        self.assertIn("docs/COMPETITIVE_AUDIT.md", self.text)
+
+    def test_test_command_is_documented(self):
+        self.assertIn("python -m unittest discover -s tests -v", self.text)
+
+
+class TestCompetitiveAuditDoc(unittest.TestCase):
+    """竞品对标与痛点审计文档必须真实存在并覆盖对标对象与落地结论。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.text = AUDIT_DOC_PATH.read_text(encoding="utf-8")
+
+    def test_document_exists(self):
+        self.assertTrue(AUDIT_DOC_PATH.is_file())
+
+    def test_benchmarks_are_compared(self):
+        for token in ("CLIST.by", "Codeforces", "OI-Wiki", "牛客", "洛谷"):
+            with self.subTest(token=token):
+                self.assertIn(token, self.text)
+
+    def test_pain_points_are_concrete(self):
+        for token in ("日历", "冲突", "截止"):
+            with self.subTest(token=token):
+                self.assertIn(token, self.text)
+
+    def test_two_fixes_are_traced_to_the_audit(self):
+        self.assertIn(".ics", self.text)
+        self.assertIn("RFC 5545", self.text)
+        self.assertIn("不可用时段", self.text)
+
+    def test_no_fabricated_deadline_promise(self):
+        self.assertIn("不虚构", self.text)
+
+
+def _ascii_js(source):
+    """把非 ASCII 字符转成 \\uXXXX，保证脚本引擎在任意代码页下都能解析。"""
+    return "".join(ch if ord(ch) < 128 else "\\u%04x" % ord(ch) for ch in source)
+
+
+def _decode_report(value):
+    return re.sub(r"\\u([0-9a-f]{4})", lambda match: chr(int(match.group(1), 16)), value)
+
+
+def run_core_harness(*args):
+    """用 Windows Script Host 真实执行 static/core.js，返回 name -> value 字典。"""
+    script = (_ascii_js(CORE_JS_PATH.read_text(encoding="utf-8")) + "\n" +
+              _ascii_js(CORE_HARNESS_PATH.read_text(encoding="utf-8")))
+    with tempfile.TemporaryDirectory() as tmp:
+        target = Path(tmp) / "core_probe.js"
+        target.write_text(script, encoding="ascii")
+        result = subprocess.run(
+            [CSCRIPT, "//NoLogo", "//E:JScript", str(target)] + [str(arg) for arg in args],
+            capture_output=True, timeout=120)
+    if result.returncode != 0:
+        raise AssertionError("core.js 执行失败：%s" % result.stderr.decode("gbk", "replace"))
+    report = {}
+    for line in result.stdout.decode("ascii", "replace").splitlines():
+        if "=" in line:
+            name, _, value = line.partition("=")
+            report[name] = _decode_report(value)
+    return report
+
+
+def _ics_text(report, key):
+    raw = report[key]
+    if raw == "<null>":
+        return None
+    return raw.replace("<CR><LF>", "\r\n").replace("<CR>", "\r").replace("<LF>", "\n")
+
+
+def _physical_lines(text):
+    return text.split("\r\n")
+
+
+def _unfold(text):
+    return text.replace("\r\n ", "")
+
+
+def _octets(text):
+    return len(text.encode("utf-8"))
+
+
+@unittest.skipUnless(CSCRIPT, "需要 Windows Script Host（cscript）才能真实执行 core.js")
+class TestConflictWindowCore(unittest.TestCase):
+    """个人不可用时段：规范化、边界、跨天与服务端口径一致性（在真实 JS 引擎里跑）。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.report = run_core_harness(1767412800, 7200, 1767402000)
+
+    def test_harness_ran_to_the_end(self):
+        self.assertEqual(self.report.get("done"), "1")
+
+    def test_default_window_matches_the_server(self):
+        self.assertEqual(self.report["window.default"], "5|10|18")
+        self.assertEqual(self.report["label.default"], radar.CONFLICT_LABEL)
+
+    def test_normalization_dedups_and_sorts_days(self):
+        self.assertEqual(self.report["window.dedup"], "2,5|9|12")
+        self.assertEqual(self.report["label.multi"], "周一、周三 09:00–12:00")
+
+    def test_normalization_rejects_broken_windows(self):
+        for key in ("window.empty_days", "window.bad_day", "window.bad_order",
+                    "window.bad_start", "window.bad_end", "window.bad_type", "window.null"):
+            with self.subTest(key=key):
+                self.assertEqual(self.report[key], "<null>")
+        self.assertEqual(self.report["label.none"], "未设置")
+
+    def test_default_window_agrees_with_the_python_implementation(self):
+        keys = [key for key in self.report if key.startswith("conflict.default.")]
+        self.assertGreaterEqual(len(keys), 10)
+        for key in keys:
+            ts, duration, result = self.report[key].split(":")
+            with self.subTest(case=key):
+                self.assertEqual(
+                    result,
+                    "true" if radar.saturday_conflict(int(ts), int(duration)) else "false",
+                    "JS 与服务端冲突判定不一致：%s" % key)
+
+    def test_custom_window_boundaries(self):
+        expected = {
+            "conflict.monwed.monday_inside": True,
+            "conflict.monwed.wednesday_tail": True,
+            "conflict.monwed.tuesday": False,
+            "conflict.monwed.monday_after_window": False,
+            "conflict.monwed.sunday_into_monday": True,
+            "conflict.monwed.monday_before_window": False,
+            "conflict.monwed.zero_duration": False,
+            "conflict.monwed.exact_window": True,
+            "conflict.monwed.saturday": False,
+            "conflict.allday.midnight_start": True,
+            "conflict.allday.crosses_midnight": True,
+            "conflict.allday.sunday_midnight": False,
+            "conflict.allday.late_evening": True,
+        }
+        for key, want in expected.items():
+            with self.subTest(case=key):
+                _, _, result = self.report[key].split(":")
+                self.assertEqual(result, "true" if want else "false")
+
+    def test_apply_window_recomputes_without_touching_the_input(self):
+        self.assertEqual(self.report["apply.upcoming_conflict"], "true")
+        self.assertEqual(self.report["apply.recent_conflict"], "true")
+        self.assertEqual(self.report["apply.undated_conflict"], "false")
+        self.assertEqual(self.report["apply.upcoming_window"], radar.CONFLICT_LABEL)
+        self.assertEqual(self.report["apply.input_untouched"], "true")
+        self.assertEqual(self.report["apply.other_keys_kept"], "true")
+
+    def test_custom_window_clears_a_server_side_conflict(self):
+        self.assertEqual(self.report["apply.custom_window_clears_conflict"], "true")
+        self.assertEqual(self.report["apply.custom_window_label"], "周一、周三 09:00–12:00")
+
+    def test_empty_schedule_degrades_quietly(self):
+        self.assertEqual(self.report["apply.empty_upcoming"], "0")
+        self.assertEqual(self.report["apply.empty_recent"], "0")
+        self.assertEqual(self.report["apply.empty_undated"], "0")
+        self.assertEqual(self.report["apply.null_payload"], "<null>")
+
+
+@unittest.skipUnless(CSCRIPT, "需要 Windows Script Host（cscript）才能真实执行 core.js")
+class TestIcsExportCore(unittest.TestCase):
+    """单场赛程 .ics：RFC 5545 结构、UTC 时区、转义与 75 字节折行。"""
+
+    ALLOWED_PROPERTIES = {
+        "BEGIN", "END", "VERSION", "PRODID", "CALSCALE", "METHOD", "UID",
+        "DTSTAMP", "DTSTART", "DTEND", "SUMMARY", "DESCRIPTION", "URL",
+    }
+
+    @classmethod
+    def setUpClass(cls):
+        cls.start_ts = int(datetime(2026, 1, 3, 12, 0).timestamp())
+        cls.duration_s = 7200
+        cls.now_ts = int(datetime(2026, 1, 3, 9, 0).timestamp())
+        cls.report = run_core_harness(cls.start_ts, cls.duration_s, cls.now_ts)
+
+    def utc(self, epoch):
+        return datetime.fromtimestamp(epoch, timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+
+    def test_export_requires_a_real_start_and_end(self):
+        self.assertEqual(self.report["ics.can_export_ok"], "true")
+        for key in ("ics.can_export_no_start", "ics.can_export_zero_duration",
+                    "ics.can_export_undated", "ics.can_export_null"):
+            with self.subTest(key=key):
+                self.assertEqual(self.report[key], "false")
+        self.assertIsNone(_ics_text(self.report, "ics.undated_build"),
+                          "没有明确起止时间的条目绝不能生成日历文件")
+
+    def test_calendar_envelope_and_property_order(self):
+        text = _ics_text(self.report, "ics.basic")
+        self.assertTrue(text.endswith("END:VCALENDAR\r\n"))
+        self.assertEqual(text.count("\n"), text.count("\r\n"), "行结束符必须是 CRLF")
+        lines = _physical_lines(_unfold(text))[:-1]
+        self.assertEqual(lines[0], "BEGIN:VCALENDAR")
+        self.assertEqual(lines[1], "VERSION:2.0")
+        self.assertTrue(lines[2].startswith("PRODID:-//Contest Radar//"))
+        self.assertEqual(lines[3], "CALSCALE:GREGORIAN")
+        self.assertEqual(lines[4], "METHOD:PUBLISH")
+        self.assertEqual(lines[5], "BEGIN:VEVENT")
+        self.assertEqual(lines[-1], "END:VCALENDAR")
+        self.assertEqual(lines[-2], "END:VEVENT")
+        for line in lines:
+            name = line.split(":", 1)[0].split(";", 1)[0]
+            self.assertIn(name, self.ALLOWED_PROPERTIES, "不允许出现多余属性：%s" % line)
+
+    def test_timestamps_are_utc(self):
+        text = _ics_text(self.report, "ics.basic")
+        unfolded = _unfold(text)
+        self.assertIn("DTSTART:" + self.utc(self.start_ts), unfolded)
+        self.assertIn("DTEND:" + self.utc(self.start_ts + self.duration_s), unfolded)
+        self.assertIn("DTSTAMP:" + self.utc(self.now_ts), unfolded)
+        for line in _physical_lines(unfolded):
+            if line.startswith(("DTSTART:", "DTEND:", "DTSTAMP:")):
+                self.assertRegex(line.split(":", 1)[1], r"^\d{8}T\d{6}Z$")
+
+    def test_uid_and_file_name_are_stable_and_sanitised(self):
+        text = _ics_text(self.report, "ics.basic")
+        self.assertIn("UID:codeforces-200@contest-radar.local", _unfold(text))
+        self.assertEqual(self.report["ics.file_name"], "contest-codeforces-200.ics")
+        messy = self.report["ics.file_name_messy"]
+        self.assertTrue(messy.startswith("contest-") and messy.endswith(".ics"))
+        for forbidden in (" ", "/", "\\", ":"):
+            self.assertNotIn(forbidden, messy)
+
+    def test_no_fabricated_deadline_or_recurrence(self):
+        text = _unfold(_ics_text(self.report, "ics.basic"))
+        for forbidden in ("DUE", "DEADLINE", "RRULE", "VALARM", "EXDATE"):
+            self.assertNotIn(forbidden, text)
+
+    def test_text_escaping_contract(self):
+        self.assertEqual(self.report["escape.plain"], "Round 1024")
+        self.assertEqual(self.report["escape.special"], "a\\,b\\;c\\\\d")
+        self.assertEqual(self.report["escape.newline"], "a\\nb\\nc\\nd")
+        self.assertEqual(self.report["escape.null"], "")
+        summary = [line for line in _physical_lines(_unfold(_ics_text(self.report, "ics.escaped")))
+                   if line.startswith("SUMMARY:")][0]
+        self.assertEqual(summary, "SUMMARY:Round #1\\, a\\;b\\\\c\\nnext line\\nthird")
+
+    def test_utf8_length_helper(self):
+        self.assertEqual(self.report["utf8.ascii"], "3")
+        self.assertEqual(self.report["utf8.two_byte"], "2")
+        self.assertEqual(self.report["utf8.cjk"], "3")
+        self.assertEqual(self.report["utf8.surrogate"], "4")
+
+    def test_folding_keeps_every_line_within_75_octets(self):
+        self.assertEqual(self.report["fold.short"], "SUMMARY:short")
+        self.assertEqual(len(self.report["fold.exact"]), 75)
+        for key in ("ics.basic", "ics.escaped", "ics.long_title", "ics.cjk_title"):
+            with self.subTest(key=key):
+                text = _ics_text(self.report, key)
+                for line in _physical_lines(text):
+                    self.assertLessEqual(_octets(line), 75)
+        self.assertIn("\r\n ", _ics_text(self.report, "ics.long_title"))
+
+    def test_folding_is_lossless(self):
+        long_title = ("Codeforces Round 1024 (Div. 2) with a deliberately long extra suffix "
+                      "that must be folded at seventy five octets")
+        cjk_title = ("Codeforces 第 1024 场（Div. 2）—— "
+                     "这是一条足以触发折行的超长中文标题，用于验证 UTF-8 多字节序列不会被折断")
+        self.assertIn("SUMMARY:" + long_title, _unfold(_ics_text(self.report, "ics.long_title")))
+        self.assertIn("SUMMARY:" + cjk_title, _unfold(_ics_text(self.report, "ics.cjk_title")))
+
+    def test_folding_never_splits_a_multibyte_character(self):
+        for line in _physical_lines(_ics_text(self.report, "ics.cjk_title")):
+            line.encode("utf-8")  # 出现孤立代理项会直接抛错
+
+    def test_unsafe_url_is_never_exported(self):
+        text = _ics_text(self.report, "ics.bad_url")
+        self.assertNotIn("URL:", text)
+        self.assertIn("SUMMARY:", text)
+
+    def test_description_is_factual(self):
+        text = _unfold(_ics_text(self.report, "ics.basic"))
+        self.assertIn("DESCRIPTION:", text)
+        self.assertIn("原始时间戳", text)
+        self.assertIn("https://codeforces.com/contest/200", text)
+
+
+class TestCoreStaticContract(unittest.TestCase):
+    """core.js 的静态契约：零 CDN、零 DOM 写接口、两种模式都能加载。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.core = CORE_JS_PATH.read_text(encoding="utf-8")
+        cls.html = (STATIC_DIR / "index.html").read_text(encoding="utf-8")
+        cls.js = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        cls.html_ids = set(re.findall(r'id="([^"]+)"', cls.html))
+
+    def test_core_module_exists_and_is_served(self):
+        self.assertTrue(CORE_JS_PATH.is_file())
+        self.assertIn("core.js", server.STATIC_FILES)
+        self.assertEqual(server.STATIC_FILES["core.js"], "application/javascript; charset=utf-8")
+
+    def test_index_loads_core_before_app_in_both_modes(self):
+        self.assertIn('<script src="/static/core.js"></script>', self.html)
+        self.assertIn('<script src="./core.js"></script>', self.html)
+        self.assertLess(self.html.index("/static/core.js"), self.html.index("/static/app.js"))
+        self.assertLess(self.html.index("./core.js"), self.html.index('src="./app.js"'))
+
+    def test_core_is_dom_free_and_cdn_free(self):
+        for forbidden in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write",
+                          "eval(", "http://", "https://", "fetch(", "XMLHttpRequest"):
+            with self.subTest(token=forbidden):
+                self.assertNotIn(forbidden, self.core)
+        self.assertIn("root.ContestRadarCore = api;", self.core)
+        self.assertIn("module.exports = api;", self.core)
+
+    def test_app_uses_the_core_module(self):
+        self.assertIn("var core = window.ContestRadarCore;", self.js)
+        for call in ("core.buildIcs(", "core.canExportIcs(", "core.applyConflictWindow(",
+                     "core.normalizeWindow(", "core.windowLabel(", "core.icsFileName("):
+            with self.subTest(call=call):
+                self.assertIn(call, self.js)
+
+    def test_ics_button_only_on_dated_upcoming_cards(self):
+        self.assertIn('text: "加入日历 (.ics)"', self.js)
+        self.assertIn("if (showCountdown && core.canExportIcs(item))", self.js)
+        self.assertIn("text/calendar;charset=utf-8", self.js)
+
+    def test_conflict_settings_are_wired_and_persisted(self):
+        self.assertIn("STORE_WINDOW = \"contest-radar-conflict-window\"", self.js)
+        self.assertIn("initConflictSettings();", self.js)
+        self.assertIn("redrawLive();", self.js)
+        for element_id in ("conflict-settings", "conflict-summary", "conflict-start",
+                           "conflict-end", "btn-conflict-reset"):
+            with self.subTest(element_id=element_id):
+                self.assertIn('id="%s"' % element_id, self.html)
+        for index in range(7):
+            self.assertIn('id="conflict-day-%d"' % index, self.html)
+
+    def test_new_ids_are_reachable(self):
+        referenced = set(re.findall(r'\$\(\s*["\']([^"\']+)["\']\s*\)', self.js))
+        self.assertEqual(referenced - self.html_ids, set())
+
+
+class TestEmptyScheduleDegradation(unittest.TestCase):
+    """极端空赛程：后端不编造数据，前端安静降级。"""
+
+    def test_codeforces_payload_without_contests(self):
+        upcoming, recent = radar.parse_codeforces_payload(
+            {"status": "OK", "result": []}, CODEFORCES_SOURCE, sat_ts(week_offset=10, hour=8))
+        self.assertEqual(upcoming, [])
+        self.assertEqual(recent, [])
+
+    def test_live_payload_is_empty_when_every_source_fails(self):
+        def boom(url):
+            raise urllib.error.URLError("offline")
+
+        payload = radar.fetch_live(radar.BUILTIN_SOURCES, fetcher=boom,
+                                   now_ts=sat_ts(week_offset=10, hour=8))
+        self.assertEqual(payload["upcoming"], [])
+        self.assertEqual(payload["recent"], [])
+        self.assertEqual(payload["undated"], [])
+        self.assertEqual(len(payload["errors"]), 1)
+        self.assertFalse(payload["sources"][0]["ok"])
+
+    def test_frontend_shows_empty_states_for_all_three_lists(self):
+        js = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        for text in ("暂无即将开始的比赛。", "暂无近期已结束的比赛。", "当前没有待确认条目。"):
+            with self.subTest(text=text):
+                self.assertIn(text, js)
+
+    def test_static_snapshot_without_contests_still_renders(self):
+        snapshot = export_snapshot.build_snapshot(
+            fetcher=lambda url: json.dumps({"status": "OK", "result": []}),
+            now_ts=sat_ts(week_offset=10, hour=8))
+        self.assertEqual(snapshot["live"]["upcoming"], [])
+        self.assertEqual(snapshot["live"]["recent"], [])
+        self.assertTrue(snapshot["catalog"]["entries"])
+
+
+class TestThemeContrast(unittest.TestCase):
+    """Tactical Paper / Night Ops Slate 对比度：正文与色块文字都要达到 WCAG AA。"""
+
+    PAIRS = (
+        ("ink", "card"), ("ink", "bg"), ("ink", "bg-alt"),
+        ("muted", "card"), ("muted", "bg"), ("muted", "bg-alt"),
+        ("on-vivid", "clay"), ("on-vivid", "slate"), ("on-vivid", "moss"),
+        ("on-vivid", "gold"), ("on-vivid", "danger"),
+        ("on-strong", "clay"), ("on-strong", "danger"),
+        ("on-vivid", "stripe-a"), ("on-vivid", "stripe-b"),
+        ("clay", "card"), ("clay", "bg"),
+        ("slate", "card"), ("slate", "bg-alt"),
+        ("moss", "card"), ("gold", "card"), ("danger", "card"),
+        ("control-ink", "control-bg"), ("control-placeholder", "control-bg"),
+        ("table-head-ink", "table-head-bg"),
+    )
+
+    @classmethod
+    def setUpClass(cls):
+        css = (STATIC_DIR / "style.css").read_text(encoding="utf-8")
+        cls.themes = {}
+        for name in ("sun", "night"):
+            match = re.search(r'\[data-theme="%s"\]\s*\{([^}]*)\}' % name, css)
+            assert match, "样式表缺少 %s 主题块" % name
+            cls.themes[name] = dict(
+                (key.strip(), value.strip())
+                for key, value in re.findall(r"(--[\w-]+)\s*:\s*([^;]+);", match.group(1)))
+
+    @staticmethod
+    def luminance(color):
+        value = color.lstrip("#")
+        channels = [int(value[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+
+        def linear(channel):
+            return channel / 12.92 if channel <= 0.03928 else ((channel + 0.055) / 1.055) ** 2.4
+
+        return 0.2126 * linear(channels[0]) + 0.7152 * linear(channels[1]) + \
+            0.0722 * linear(channels[2])
+
+    def contrast(self, foreground, background):
+        first, second = self.luminance(foreground), self.luminance(background)
+        lighter, darker = max(first, second), min(first, second)
+        return (lighter + 0.05) / (darker + 0.05)
+
+    def test_body_text_reaches_aa(self):
+        for theme, tokens in self.themes.items():
+            for foreground, background in self.PAIRS:
+                with self.subTest(theme=theme, pair="%s/%s" % (foreground, background)):
+                    ratio = self.contrast(tokens["--" + foreground], tokens["--" + background])
+                    self.assertGreaterEqual(ratio, 4.5,
+                                            "%s 主题 %s/%s 只有 %.2f:1" % (
+                                                theme, foreground, background, ratio))
+
+    def test_disabled_controls_stay_legible(self):
+        # WCAG 对禁用态控件豁免，但仍然要求肉眼可辨
+        for theme, tokens in self.themes.items():
+            with self.subTest(theme=theme):
+                ratio = self.contrast(tokens["--control-disabled-ink"],
+                                      tokens["--control-disabled-bg"])
+                self.assertGreaterEqual(ratio, 3.0, "%s 主题禁用态只有 %.2f:1" % (theme, ratio))
+
+    def test_new_controls_do_not_hardcode_colours(self):
+        css = (STATIC_DIR / "style.css").read_text(encoding="utf-8")
+        for selector in (r"\.window-settings", r"\.window-title", r"\.day-check",
+                         r"\.day-group legend", r"\.btn-ics"):
+            with self.subTest(selector=selector):
+                match = re.search(selector + r"\s*\{([^}]*)\}", css)
+                self.assertIsNotNone(match, "样式表缺少 %s" % selector)
+                self.assertNotIn("#", match.group(1), "%s 必须走主题 token" % selector)
 
 
 if __name__ == "__main__":

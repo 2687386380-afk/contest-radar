@@ -1,66 +1,79 @@
-/* Contest Radar · Sun Pop / Night Pop */
+/* Contest Radar · 战术沙盘 × 陶土朱红与石板蓝 */
 
 :root,
 [data-theme="sun"] {
   color-scheme: light;
-  --bg: #fff6e0;
-  --bg-dot: #f2dfb6;
-  --ink: #17130f;
-  --card: #ffffff;
-  --muted: #6a5f52;
-  --shadow: #17130f;
-  --yellow: #ffd23f;
-  --pink: #ff4f8b;
-  --cyan: #2ec4f1;
-  --lime: #8ae234;
-  --violet: #9b5de5;
-  --orange: #ff8a3d;
-  --danger: #ff3b30;
-  /* 高饱和色块上的文字：亮色块一律用深墨，粉/紫/红块用白字 */
-  --on-vivid: #17130f;
-  --on-strong: #ffffff;
+  /* Tactical Paper */
+  --bg: #F5F3EF;
+  --bg-alt: #EAE6DE;
+  --card: #FFFFFF;
+  --ink: #171B21;
+  --muted: #4E5663;
+  --clay: #C2412D;
+  --slate: #2B4C7E;
+  --moss: #2F6B4F;
+  --gold: #8A5A12;
+  --danger: #8E1F1A;
+  --stripe-a: #C2412D;
+  --stripe-b: #A83523;
+  --window-fill: #DDE5F0;
+  --line: #171B21;
+  --grid: #E6E1D7;
+  --ruler: #A69E8E;
+  --ruler-strong: #4E5663;
+  --shadow: #171B21;
+  /* 深色块（陶土 / 石板 / 苔绿 / 黄铜 / 绯红）上的文字：浅色主题一律用纯白 */
+  --on-vivid: #FFFFFF;
+  --on-strong: #FFFFFF;
   /* 表单控件 */
-  --control-bg: #ffffff;
-  --control-ink: #17130f;
-  --control-border: #17130f;
-  --control-placeholder: #8a7f6d;
-  --control-disabled-bg: #f2e8cf;
-  --control-disabled-ink: #8a7f6d;
-  --table-head-bg: #ffd23f;
-  --table-head-ink: #17130f;
-  --scroll-track: #fff6e0;
-  --scroll-thumb: #17130f;
-  --modal-backdrop: rgba(23, 19, 15, 0.6);
+  --control-bg: #FFFFFF;
+  --control-ink: #171B21;
+  --control-border: #3A4250;
+  --control-placeholder: #5F6875;
+  --control-disabled-bg: #EAE6DE;
+  --control-disabled-ink: #7C838E;
+  --table-head-bg: #171B21;
+  --table-head-ink: #F5F3EF;
+  --scroll-track: #F5F3EF;
+  --scroll-thumb: #4E5663;
+  --modal-backdrop: rgba(23, 27, 33, 0.58);
 }
 
 [data-theme="night"] {
   color-scheme: dark;
-  --bg: #14122b;
-  --bg-dot: #262358;
-  --ink: #f6f3ff;
-  --card: #1f1b4a;
-  --muted: #a9a2d6;
-  --shadow: #05040f;
-  --yellow: #ffe066;
-  --pink: #ff6fa3;
-  --cyan: #4fd8ff;
-  --lime: #a5f05a;
-  --violet: #b58cff;
-  --orange: #ffa463;
-  --danger: #ff6b61;
-  --on-vivid: #14122b;
-  --on-strong: #14122b;
-  --control-bg: #262358;
-  --control-ink: #f6f3ff;
-  --control-border: #f6f3ff;
-  --control-placeholder: #9a93cf;
-  --control-disabled-bg: #1b1840;
-  --control-disabled-ink: #8f88c4;
-  --table-head-bg: #2a2560;
-  --table-head-ink: #f6f3ff;
-  --scroll-track: #1f1b4a;
-  --scroll-thumb: #b58cff;
-  --modal-backdrop: rgba(5, 4, 15, 0.78);
+  /* Night Ops Slate */
+  --bg: #10151C;
+  --bg-alt: #202937;
+  --card: #171E28;
+  --ink: #ECEAE4;
+  --muted: #9AA5B4;
+  --clay: #E6644F;
+  --slate: #6094D4;
+  --moss: #6FBF94;
+  --gold: #E3B25C;
+  --danger: #F2766B;
+  --stripe-a: #E6644F;
+  --stripe-b: #EE7560;
+  --window-fill: #243247;
+  --line: #3A4759;
+  --grid: #1A222D;
+  --ruler: #3A4759;
+  --ruler-strong: #9AA5B4;
+  --shadow: #05080C;
+  /* 提亮色块上的文字：深色主题一律用深石板，保证 ≥ 4.5:1 */
+  --on-vivid: #10151C;
+  --on-strong: #10151C;
+  --control-bg: #202937;
+  --control-ink: #ECEAE4;
+  --control-border: #9AA5B4;
+  --control-placeholder: #9AA5B4;
+  --control-disabled-bg: #202937;
+  --control-disabled-ink: #7E8998;
+  --table-head-bg: #202937;
+  --table-head-ink: #ECEAE4;
+  --scroll-track: #171E28;
+  --scroll-thumb: #6094D4;
+  --modal-backdrop: rgba(5, 8, 12, 0.78);
 }
 
 * {
@@ -87,8 +100,10 @@
 body {
   margin: 0;
   background-color: var(--bg);
-  background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
-  background-size: 18px 18px;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
   color: var(--ink);
   font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
   font-size: 15px;
@@ -105,17 +120,33 @@ p {
   margin: 0;
 }
 
-/* ---------- 顶栏 ---------- */
+/* ---------- 顶栏：标尺腰线 ---------- */
 
 .topbar {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 18px 24px;
-  color: var(--on-vivid);
-  background: var(--yellow);
-  border-bottom: 4px solid var(--ink);
+  padding: 18px 24px 22px;
+  color: var(--ink);
+  background: var(--card);
+  border-bottom: 1.5px solid var(--line);
+}
+
+.topbar::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 8px;
+  background-image:
+    repeating-linear-gradient(90deg, var(--ruler-strong) 0 1.5px, transparent 1.5px 96px),
+    repeating-linear-gradient(90deg, var(--ruler) 0 1px, transparent 1px 12px);
+  background-size: 100% 8px, 100% 4px;
+  background-repeat: no-repeat;
+  pointer-events: none;
 }
 
 .topbar-side {
@@ -134,7 +165,7 @@ p {
   font-size: 12px;
   font-weight: 700;
   line-height: 1.4;
-  color: var(--on-vivid);
+  color: var(--muted);
 }
 
 .brand {
@@ -165,6 +196,7 @@ p {
 .tagline {
   font-size: 13px;
   font-weight: 600;
+  color: var(--muted);
 }
 
 /* ---------- 按钮 ---------- */
@@ -179,26 +211,32 @@ p {
   font-weight: 700;
   color: var(--ink);
   background: var(--card);
-  border: 3px solid var(--ink);
-  border-radius: 10px;
-  box-shadow: 4px 4px 0 var(--shadow);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 1px 0 var(--shadow);
   cursor: pointer;
-  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
 }
 
 .btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--shadow);
+  border-color: var(--clay);
+  transform: translateY(-1px);
 }
 
 .btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--shadow);
+  transform: translateY(1px);
+  box-shadow: none;
 }
 
 .btn-primary {
-  background: var(--cyan);
+  background: var(--clay);
   color: var(--on-vivid);
+  border-color: var(--clay);
+}
+
+.btn-primary:hover {
+  background: var(--stripe-b);
+  border-color: var(--stripe-b);
 }
 
 .btn-ghost {
@@ -208,6 +246,7 @@ p {
 .btn-danger {
   background: var(--danger);
   color: var(--on-strong);
+  border-color: var(--danger);
 }
 
 .btn:disabled,
@@ -225,28 +264,27 @@ p {
 
 .tabs {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   padding: 16px 24px 0;
   overflow-x: auto;
 }
 
 .tab-btn {
   flex: 0 0 auto;
-  padding: 10px 18px;
+  padding: 9px 16px;
   font: inherit;
   font-weight: 800;
   color: var(--ink);
-  background: var(--card);
-  border: 3px solid var(--ink);
-  border-bottom: none;
-  border-radius: 12px 12px 0 0;
+  background: var(--bg-alt);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
   cursor: pointer;
 }
 
 .tab-btn.is-active {
-  background: var(--lime);
+  background: var(--clay);
   color: var(--on-vivid);
-  box-shadow: 4px -4px 0 var(--shadow);
+  border-color: var(--clay);
 }
 
 .main {
@@ -256,13 +294,45 @@ p {
 }
 
 .panel {
+  position: relative;
   display: none;
   margin-top: 18px;
   padding: 22px;
   background: var(--card);
-  border: 3px solid var(--ink);
-  border-radius: 16px;
-  box-shadow: 6px 6px 0 var(--shadow);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 1px 0 var(--shadow);
+}
+
+/* 面板顶部的细刻度时间标尺 */
+.panel::before {
+  content: "";
+  display: block;
+  height: 8px;
+  margin: -22px -22px 18px;
+  border-bottom: 1.5px solid var(--line);
+  border-radius: 10px 10px 0 0;
+  background-image:
+    repeating-linear-gradient(90deg, var(--ruler-strong) 0 1.5px, transparent 1.5px 96px),
+    repeating-linear-gradient(90deg, var(--ruler) 0 1px, transparent 1px 12px);
+  background-size: 100% 8px, 100% 4px;
+  background-repeat: no-repeat;
+}
+
+/* 面板底部的战术定位角标 */
+.panel::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+  height: 10px;
+  background:
+    linear-gradient(var(--ruler-strong), var(--ruler-strong)) left bottom / 12px 1.5px no-repeat,
+    linear-gradient(var(--ruler-strong), var(--ruler-strong)) left bottom / 1.5px 10px no-repeat,
+    linear-gradient(var(--ruler-strong), var(--ruler-strong)) right bottom / 12px 1.5px no-repeat,
+    linear-gradient(var(--ruler-strong), var(--ruler-strong)) right bottom / 1.5px 10px no-repeat;
+  pointer-events: none;
 }
 
 .panel.is-active {
@@ -304,18 +374,18 @@ p {
   padding: 2px 10px;
   font-size: 13px;
   font-weight: 800;
-  color: var(--on-vivid);
-  background: var(--yellow);
-  border: 2px solid var(--ink);
+  color: var(--card);
+  background: var(--ink);
+  border: 1.5px solid var(--line);
   border-radius: 999px;
 }
 
 .status-line {
   padding: 10px 14px;
   font-weight: 700;
-  background: var(--bg);
-  border: 2px dashed var(--ink);
-  border-radius: 10px;
+  background: var(--bg-alt);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
 }
 
 .source-chips {
@@ -323,6 +393,77 @@ p {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 12px;
+}
+
+/* ---------- 个人不可用时段 ---------- */
+
+.window-settings {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: var(--bg-alt);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+}
+
+.window-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.window-title {
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.window-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.day-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+}
+
+.day-group legend {
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.day-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.day-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--slate);
+}
+
+.btn-ics {
+  background: var(--moss);
+  color: var(--on-vivid);
+  border-color: var(--moss);
 }
 
 /* ---------- 卡片 ---------- */
@@ -345,13 +486,14 @@ p {
   gap: 12px;
   padding: 16px;
   background: var(--card);
-  border: 3px solid var(--ink);
-  border-radius: 14px;
-  box-shadow: 5px 5px 0 var(--shadow);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 1px 0 var(--shadow);
 }
 
 .card-conflict {
-  border-color: var(--danger);
+  border-color: var(--clay);
+  box-shadow: inset 3px 0 0 var(--clay), 0 1px 0 var(--shadow);
 }
 
 .card-muted {
@@ -373,7 +515,7 @@ p {
 .card-link {
   color: inherit;
   text-decoration: underline;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
 
@@ -408,39 +550,45 @@ p {
   font-size: 12px;
   font-weight: 700;
   color: var(--ink);
-  background: var(--bg);
-  border: 2px solid var(--ink);
+  background: var(--bg-alt);
+  border: 1.5px solid var(--line);
   border-radius: 999px;
 }
 
 .chip-category {
-  background: var(--violet);
-  color: var(--on-strong);
+  background: var(--slate);
+  color: var(--on-vivid);
+  border-color: var(--slate);
 }
 
 .chip-grade {
-  background: var(--lime);
+  background: var(--moss);
   color: var(--on-vivid);
+  border-color: var(--moss);
 }
 
 .chip-recognition {
-  background: var(--yellow);
+  background: var(--gold);
   color: var(--on-vivid);
+  border-color: var(--gold);
 }
 
 .chip-time {
-  background: var(--cyan);
-  color: var(--on-vivid);
+  background: var(--card);
+  color: var(--slate);
+  border-color: var(--slate);
 }
 
 .chip-ok {
-  background: var(--lime);
+  background: var(--moss);
   color: var(--on-vivid);
+  border-color: var(--moss);
 }
 
 .chip-fail {
   background: var(--danger);
   color: var(--on-strong);
+  border-color: var(--danger);
 }
 
 .chip-error {
@@ -449,42 +597,47 @@ p {
 
 .badge {
   flex: 0 0 auto;
-  padding: 4px 10px;
+  padding: 3px 10px;
   font-size: 12px;
   font-weight: 800;
   color: var(--ink);
-  border: 2px solid var(--ink);
-  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
   white-space: nowrap;
 }
 
 .badge-strong {
-  background: var(--pink);
-  color: var(--on-strong);
+  background: var(--clay);
+  color: var(--on-vivid);
+  border-color: var(--clay);
 }
 
 .badge-limited {
-  background: var(--orange);
+  background: var(--gold);
   color: var(--on-vivid);
+  border-color: var(--gold);
 }
 
 .badge-warmup {
-  background: var(--bg);
+  background: var(--bg-alt);
 }
 
 .badge-source {
-  background: var(--violet);
-  color: var(--on-strong);
+  background: var(--slate);
+  color: var(--on-vivid);
+  border-color: var(--slate);
 }
 
 .badge-status {
-  background: var(--yellow);
+  background: var(--moss);
   color: var(--on-vivid);
+  border-color: var(--moss);
 }
 
 .badge-soon {
-  background: var(--orange);
+  background: var(--danger);
   color: var(--on-vivid);
+  border-color: var(--danger);
   animation: soon-pulse 1.6s ease-in-out infinite;
 }
 
@@ -507,16 +660,16 @@ p {
   padding: 6px 12px;
   font-size: 13px;
   font-weight: 700;
-  color: var(--on-vivid);
+  color: var(--slate);
   text-decoration: none;
-  background: var(--yellow);
-  border: 2px solid var(--ink);
+  background: var(--card);
+  border: 1.5px solid var(--slate);
   border-radius: 999px;
 }
 
 .link-chip:hover {
-  background: var(--pink);
-  color: var(--on-strong);
+  background: var(--slate);
+  color: var(--on-vivid);
 }
 
 .countdown {
@@ -525,24 +678,32 @@ p {
   gap: 8px;
   padding: 8px 12px;
   font-weight: 800;
-  color: var(--on-vivid);
-  background: var(--yellow);
-  border: 2px solid var(--ink);
-  border-radius: 10px;
+  color: var(--ink);
+  background: var(--bg-alt);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
 }
 
 .countdown-value {
   font-size: 17px;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
 }
 
+/* 周六冲突预警：陶土朱红斜纹标签 */
 .conflict {
   padding: 8px 12px;
   font-size: 13px;
   font-weight: 700;
-  background: var(--danger);
-  color: var(--on-strong);
-  border: 2px solid var(--ink);
-  border-radius: 10px;
+  color: var(--on-vivid);
+  background-color: var(--stripe-a);
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--stripe-a) 0 12px,
+    var(--stripe-b) 12px 24px
+  );
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
 }
 
 .conflict-tag {
@@ -572,12 +733,13 @@ p {
   width: 10px;
   height: 10px;
   background: transparent;
-  border: 2px solid var(--ink);
+  border: 1.5px solid var(--line);
   border-radius: 3px;
 }
 
 .dot.is-on {
-  background: var(--pink);
+  background: var(--clay);
+  border-color: var(--clay);
 }
 
 .empty {
@@ -585,8 +747,8 @@ p {
   font-weight: 700;
   text-align: center;
   color: var(--muted);
-  border: 2px dashed var(--ink);
-  border-radius: 12px;
+  border: 1.5px dashed var(--line);
+  border-radius: 10px;
 }
 
 /* ---------- 表单 ---------- */
@@ -598,9 +760,9 @@ p {
   gap: 12px;
   margin-bottom: 18px;
   padding: 14px;
-  background: var(--bg);
-  border: 2px solid var(--ink);
-  border-radius: 12px;
+  background: var(--bg-alt);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
 }
 
 .form-grid {
@@ -682,7 +844,7 @@ kbd {
   text-align: center;
   color: var(--control-ink);
   background: var(--control-bg);
-  border: 2px solid var(--control-border);
+  border: 1.5px solid var(--control-border);
   border-radius: 6px;
 }
 
@@ -692,7 +854,7 @@ textarea:focus,
 .btn:focus-visible,
 .tab-btn:focus-visible,
 .link-chip:focus-visible {
-  outline: 3px solid var(--pink);
+  outline: 3px solid var(--slate);
   outline-offset: 2px;
 }
 
@@ -702,7 +864,7 @@ textarea:focus,
   width: 100%;
   color: var(--ink);
   background: var(--card);
-  border: 2px solid var(--ink);
+  border: 1.5px solid var(--line);
   border-collapse: collapse;
 }
 
@@ -710,7 +872,7 @@ textarea:focus,
 .shortcut-table td {
   padding: 8px 10px;
   text-align: left;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1.5px solid var(--line);
 }
 
 .shortcut-table thead th {
@@ -759,9 +921,9 @@ textarea:focus,
   overflow-y: auto;
   color: var(--ink);
   background: var(--card);
-  border: 3px solid var(--ink);
-  border-radius: 16px;
-  box-shadow: 6px 6px 0 var(--shadow);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 1px 0 var(--shadow);
 }
 
 .modal-head {
@@ -819,14 +981,15 @@ textarea:focus,
   width: 100%;
   height: auto;
   margin-top: 14px;
-  border: 3px solid var(--ink);
-  border-radius: 12px;
-  background: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-alt);
 }
 
 .btn-poster {
-  background: var(--yellow);
+  background: var(--slate);
   color: var(--on-vivid);
+  border-color: var(--slate);
 }
 
 /* ---------- 折叠区与数据源 ---------- */
@@ -834,9 +997,9 @@ textarea:focus,
 .fold {
   margin-top: 22px;
   padding: 12px 14px;
-  background: var(--bg);
-  border: 2px solid var(--ink);
-  border-radius: 12px;
+  background: var(--bg-alt);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
 }
 
 .fold summary {
@@ -851,8 +1014,8 @@ textarea:focus,
   gap: 12px;
   padding: 10px 12px;
   background: var(--card);
-  border: 2px solid var(--ink);
-  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
 }
 
 .source-meta {
@@ -893,11 +1056,11 @@ textarea:focus,
   max-width: min(420px, calc(100vw - 40px));
   padding: 12px 16px;
   font-weight: 700;
-  color: var(--on-vivid);
-  background: var(--yellow);
-  border: 3px solid var(--ink);
-  border-radius: 12px;
-  box-shadow: 5px 5px 0 var(--shadow);
+  color: var(--card);
+  background: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 1px 0 var(--shadow);
   opacity: 0;
   transform: translateY(12px);
   pointer-events: none;
@@ -917,13 +1080,13 @@ textarea:focus,
 /* ---------- 四年路线图 ---------- */
 
 .tab-btn-hot {
-  background: var(--pink);
-  color: var(--on-strong);
+  border-color: var(--slate);
 }
 
 .tab-btn-hot.is-active {
-  background: var(--lime);
+  background: var(--clay);
   color: var(--on-vivid);
+  border-color: var(--clay);
 }
 
 .tab-flag {
@@ -932,8 +1095,8 @@ textarea:focus,
   font-size: 10px;
   font-weight: 900;
   color: var(--on-vivid);
-  background: var(--yellow);
-  border: 2px solid var(--ink);
+  background: var(--gold);
+  border: 1.5px solid var(--line);
   border-radius: 999px;
 }
 
@@ -954,17 +1117,16 @@ textarea:focus,
   text-align: left;
   color: var(--ink);
   background: var(--card);
-  border: 3px solid var(--ink);
-  border-radius: 12px;
-  box-shadow: 4px 4px 0 var(--shadow);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 1px 0 var(--shadow);
   cursor: pointer;
 }
 
 .track-btn.is-active {
-  background: var(--lime);
+  background: var(--slate);
   color: var(--on-vivid);
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--shadow);
+  border-color: var(--slate);
 }
 
 .track-name {
@@ -977,8 +1139,8 @@ textarea:focus,
   font-size: 12px;
   font-weight: 800;
   color: var(--on-vivid);
-  background: var(--yellow);
-  border: 2px solid var(--ink);
+  background: var(--clay);
+  border: 1.5px solid var(--line);
   border-radius: 999px;
 }
 
@@ -988,9 +1150,9 @@ textarea:focus,
   gap: 6px;
   padding: 14px 16px;
   margin-bottom: 12px;
-  background: var(--bg);
-  border: 3px solid var(--ink);
-  border-radius: 12px;
+  background: var(--bg-alt);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
 }
 
 .principle-text {
@@ -1017,12 +1179,13 @@ textarea:focus,
   display: inline-block;
   width: 22px;
   height: 12px;
-  border: 2px solid var(--ink);
-  border-radius: 4px;
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
 }
 
 .swatch-window {
-  background: var(--cyan);
+  background: var(--window-fill);
+  border-color: var(--slate);
 }
 
 .swatch-pitfall {
@@ -1041,19 +1204,19 @@ textarea:focus,
 }
 
 .swatch-core {
-  background: var(--pink);
+  background: var(--clay);
 }
 
 .swatch-plus {
-  background: var(--orange);
+  background: var(--gold);
 }
 
 .swatch-warm {
-  background: var(--lime);
+  background: var(--moss);
 }
 
 .swatch-main {
-  background: var(--violet);
+  background: var(--slate);
 }
 
 .roadmap-stage {
@@ -1066,9 +1229,9 @@ textarea:focus,
 }
 
 .rm-head {
-  fill: var(--yellow);
-  stroke: var(--ink);
-  stroke-width: 3;
+  fill: var(--slate);
+  stroke: var(--line);
+  stroke-width: 1.5;
 }
 
 .rm-head-label {
@@ -1090,9 +1253,9 @@ textarea:focus,
 }
 
 .rm-month {
-  fill: var(--bg);
-  stroke: var(--ink);
-  stroke-width: 1.5;
+  fill: var(--bg-alt);
+  stroke: var(--line);
+  stroke-width: 1;
 }
 
 .rm-month-text {
@@ -1101,17 +1264,30 @@ textarea:focus,
   fill: var(--muted);
 }
 
+/* 细刻度时间标尺：主刻度每季度一格，细刻度按月 */
+.rm-ruler {
+  fill: var(--ruler-strong);
+}
+
+.rm-tick {
+  fill: var(--ruler);
+}
+
+.rm-tick-major {
+  fill: var(--ruler-strong);
+}
+
 .rm-window {
-  fill: var(--cyan);
-  stroke: var(--ink);
-  stroke-width: 2;
+  fill: var(--window-fill);
+  stroke: var(--slate);
+  stroke-width: 1.5;
 }
 
 .rm-pitfall {
   fill: var(--danger);
-  fill-opacity: 0.45;
-  stroke: var(--ink);
-  stroke-width: 2;
+  fill-opacity: 0.3;
+  stroke: var(--danger);
+  stroke-width: 1.5;
   stroke-dasharray: 5 3;
 }
 
@@ -1122,54 +1298,58 @@ textarea:focus,
 }
 
 .rm-dot {
-  stroke: var(--ink);
-  stroke-width: 2;
+  stroke: var(--line);
+  stroke-width: 1.5;
   cursor: pointer;
 }
 
 .rm-dot:hover {
-  stroke-width: 4;
+  stroke-width: 3;
 }
 
 .rm-dot-core {
-  fill: var(--pink);
+  fill: var(--clay);
 }
 
 .rm-dot-plus {
-  fill: var(--orange);
+  fill: var(--gold);
 }
 
 .rm-dot-warm {
-  fill: var(--lime);
+  fill: var(--moss);
 }
 
 .rm-dot-main {
-  fill: var(--violet);
+  fill: var(--slate);
 }
 
 .badge-core {
-  background: var(--pink);
-  color: var(--on-strong);
+  background: var(--clay);
+  color: var(--on-vivid);
+  border-color: var(--clay);
 }
 
 .badge-plus {
-  background: var(--orange);
+  background: var(--gold);
   color: var(--on-vivid);
+  border-color: var(--gold);
 }
 
 .badge-warm {
-  background: var(--lime);
+  background: var(--moss);
   color: var(--on-vivid);
+  border-color: var(--moss);
 }
 
 .badge-main {
-  background: var(--violet);
-  color: var(--on-strong);
+  background: var(--slate);
+  color: var(--on-vivid);
+  border-color: var(--slate);
 }
 
 .card.is-flash {
-  border-color: var(--pink);
-  box-shadow: 0 0 0 4px var(--yellow), 5px 5px 0 var(--shadow);
+  border-color: var(--clay);
+  box-shadow: 0 0 0 3px var(--stripe-b), 0 1px 0 var(--shadow);
 }
 
 /* ---------- 响应式 ---------- */
@@ -1194,6 +1374,10 @@ textarea:focus,
 
   .panel {
     padding: 16px;
+  }
+
+  .panel::before {
+    margin: -16px -16px 14px;
   }
 
   .card-grid {

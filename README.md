@@ -1,18 +1,72 @@
-# Contest Radar · 计算机本科生高含金量竞赛情报与规划站
+<div align="center">
 
-面向中国顶尖高校计算机方向大一本科生的竞赛情报与规划工具。一站式筛掉水赛，把精力留给真正被大厂校招、美研科研、国内保研、硬核工程认可的比赛。
+# 🏆 Contest Radar
 
-- 纯 Python 标准库后端（`http.server` + `sqlite3` + `urllib.request`）
-- 纯静态零 CDN 前端（HTML / CSS / JS，无任何第三方依赖）
-- 无 pip / npm / CDN 依赖，无需 API Key
+**计算机本科生高含金量竞赛情报与规划站**
+
+**在线访问 → <https://2687386380-afk.github.io/contest-radar/>**
+
+[![在线访问](https://img.shields.io/badge/在线访问-GitHub%20Pages-FF4D4F?style=for-the-badge)](https://2687386380-afk.github.io/contest-radar/)
+[![后端](https://img.shields.io/badge/后端-Python%20标准库-2EC4F1?style=for-the-badge)](https://2687386380-afk.github.io/contest-radar/)
+[![前端](https://img.shields.io/badge/前端-零%20CDN%20纯静态-FFD23F?style=for-the-badge)](https://2687386380-afk.github.io/contest-radar/)
+[![测试](https://img.shields.io/badge/测试-213%20项全绿-8AE234?style=for-the-badge)](https://2687386380-afk.github.io/contest-radar/)
+
+面向中国顶尖高校计算机方向大一本科生的竞赛情报与规划工具。一站式筛掉水赛，
+把精力留给真正被大厂校招、美研科研、国内保研、硬核工程认可的比赛。
+
+</div>
+
+## 30 秒上手（2 步本地运行）
+
+```bash
+python server.py          # 1. 起服务（纯标准库，无需 pip / npm / API Key）
+```
+
+然后打开 <http://127.0.0.1:8099> —— 2. 完事。
+
+不想一直开着本地服务？直接用上面的公网地址，赛程快照由 GitHub Actions 每 6 小时自动刷新。
+
+## 竞品差异对比
+
+| 能力 | Contest Radar | CLIST.by | Codeforces 官网赛程 | 高校竞赛汇总帖 |
+| --- | --- | --- | --- | --- |
+| 赛程来源 | Codeforces 公开 API + 自定义公开 RSS | 139+ 平台聚合 | 官方赛程表 | 群公告 / 公众号 |
+| 中文界面 | ✅ | ❌ | ❌ | ✅ |
+| 免登录可用 | ✅ | 部分功能需登录 | ✅ | ✅ |
+| 单场赛程导出 `.ics` 日历 | ✅ | 未核验 | ❌ | ❌ |
+| 个人不可用时段冲突预警 | ✅ 可自定义星期与小时 | ❌ | ❌ | ❌ |
+| 含金量判断（保研 / 校招 / 科研） | ✅ 23 项权威图谱 | ❌ | ❌ | ❌ |
+| 大学四年规划层 | ✅ 三轨路线图 | ❌ | ❌ | ❌ |
+| 不虚构未公布 DDL | ✅ 只给官方入口与周期规律 | — | — | ❌ |
+| 部署成本 | 纯标准库 + GitHub Pages 零成本 | 需自建服务 | — | — |
+
+完整对标与真实痛点出处见 [`docs/COMPETITIVE_AUDIT.md`](docs/COMPETITIVE_AUDIT.md)。
 
 ## 在线访问 / 本地运行与反馈渠道
 
-- **在线访问**：GitHub Pages 静态版（仓库 `2687386380-afk/contest-radar`，在 `Settings → Pages` 开启后访问
-  `https://2687386380-afk.github.io/contest-radar/static/index.html`），赛程快照由 GitHub Actions 每 6 小时自动更新。
+- **在线访问**：<https://2687386380-afk.github.io/contest-radar/>（GitHub Pages 静态版，仓库 `2687386380-afk/contest-radar`，
+  入口页为 [`static/index.html`](static/index.html)），赛程快照由 GitHub Actions 每 6 小时自动更新。
 - **本地运行**：`python server.py`，然后访问 <http://127.0.0.1:8099>（参数说明见下文「启动」）。
 - **反馈渠道**：GitHub Issues <https://github.com/2687386380-afk/contest-radar/issues>；邮箱 `2687386380@qq.com`。
 - 站内顶栏的 **「? 说明 & 反馈」** 按钮可随时打开使用说明、反馈入口，并一键复制邮箱。
+
+## 本次新增：两项克制但高价值的修复
+
+### ① 单场赛程一键导出 `.ics`（RFC 5545）
+
+「实时算法赛程」里每场**即将开始**的比赛卡片上都有 **「加入日历 (.ics)」** 按钮：
+
+- 纯前端生成合法 `.ics`（`BEGIN:VCALENDAR` / `VERSION:2.0` / `PRODID` / `UID` / `DTSTAMP` / `DTSTART` / `DTEND` / `SUMMARY` / `DESCRIPTION` / `URL`），双击即可导入苹果日历、Windows 日历、Google 日历。
+- 时间一律写 **UTC（结尾 `Z`）**，不依赖客户端时区；超过 75 字节的逻辑行按规范折叠，不切断 UTF-8 多字节序列。
+- 只使用源站原始的 `startTimeSeconds` / `durationSeconds`，**绝不虚构未公布的 DDL**；没有明确起止时间的条目（RSS 待确认条目）不会出现导出按钮。
+
+### ② 可自定义「个人不可用冲突时段」
+
+「实时算法赛程」顶部新增「我的不可用时段（冲突预警）」：
+
+- 默认仍是 **周六 10:00–18:00**（托福课），但星期可多选、起止小时可改，实时重算所有赛程的冲突预警徽章。
+- 设置保存在本机浏览器 `localStorage`，不上传任何服务器；实时模式与 GitHub Pages 静态快照模式都能用。
+- 判定口径与服务端 `radar.saturday_conflict` 完全一致（半开区间、跨天逐日判断），测试里用同一批时间戳做 JS ↔ Python 交叉校验。
 
 ## 启动
 
@@ -35,7 +89,7 @@ SQLite 文件默认落在 `./data/contest_radar.db`，首次启动自动创建�
 ## 五个标签页
 
 1. **四年路线图** —— 三轨目标（美研/读博科研轨、大厂/海外科技就业轨、国内顶尖保研轨）一键切换，SVG 时间轴铺开 2026—2030 四个学年，标出每年常规赛期窗口与避坑提醒区（期末考试周 / 托福备考 / 大创中期节点），每个推荐节点都能一键写入规划看板。
-2. **实时算法赛程** —— 一键刷新 Codeforces 公开 API，显示开赛本地时间、时长、实时倒计时，并自动标记与 **周六 10:00–18:00 固定课程时段** 的冲突；24 小时内开赛的比赛会带上「🔥 24h 内开赛」徽章。底部可自行添加公开 RSS 源。
+2. **实时算法赛程** —— 一键刷新 Codeforces 公开 API，显示开赛本地时间、时长、实时倒计时，自动标记与 **个人不可用时段**（默认周六 10:00–18:00，可自定义）的冲突；24 小时内开赛的比赛会带上「🔥 24h 内开赛」徽章；每场即将开始的比赛可一键导出 `.ics` 日历文件。底部可自行添加公开 RSS 源。
 3. **高含金量矩阵** —— 23 项赛事的权威图谱，支持按大类、适用年级、认可路径、务实评价、难度上限、投入上限、关键词多维筛选。
 4. **我的参赛规划** —— 本地 SQLite 持久化。记录状态（观望 / 组队中 / 备赛中 / 已报名 / 已完赛）、目标年份（2027/2028/2029）、队友、备注、手动录入的真实官方 DDL，一键导出 Notion Markdown 表格。
 5. **自定义赛事** —— 把学院群新发的比赛、某届黑客松、Kaggle 某个具体赛题录进来统一管理，并可一键加入规划看板。
@@ -79,7 +133,7 @@ SQLite 文件默认落在 `./data/contest_radar.db`，首次启动自动创建�
 「高含金量矩阵」和「我的参赛规划」的每张赛事卡片上都有 **「生成找队友卡」** 按钮：
 
 - 点开后弹出轻量表单，只需填三样：**目标方向 / 分工缺口**（如「找算法 / 前端 / 论文队友」）、**联系方式占位符**（如「微信 / QQ」）、**期望年级或备注**。
-- 海报由原生 `<canvas>` 在本机实时渲染成 **1080×1350 波普杂志风 PNG**，一键下载即可发年级群 / 课题组群。
+- 海报由原生 `<canvas>` 在本机实时渲染成 **1080×1350 杂志风 PNG（温润米灰纸 + 陶土朱红标题块 + 石板蓝战术标尺）**，一键下载即可发年级群 / 课题组群。
 - 全程不上传任何信息，也**不会预设任何虚假个人信息**——联系方式只放你自己填的占位符。
 
 ## 零成本公网部署（GitHub Pages + GitHub Actions）
@@ -157,9 +211,13 @@ python -m unittest discover -s tests -v
 - SQLite 规划与自定义赛事增删改查、输入校验、Markdown 导出
 - 临时端口 HTTP API 全链路（含 `/api/roadmap`、`/api/sync` 与路线图节点加入规划看板）
 - 前端静态契约：零 CDN、零硬编码路径、无 `innerHTML`、JS 引用的 id 与 HTML 一致、括号配对、SVG 由 `<template>` 原型克隆生成
+- `.ics` 导出契约：在 Windows Script Host 里**真实执行** `static/core.js`，校验 RFC 5545 结构、UTC 时区、TEXT 转义、75 字节折行与「不虚构 DDL」（非 Windows 环境该组用例自动跳过）
+- 自定义不可用时段：规范化与非法输入、边界与跨天计算、与服务端 Python 冲突判定逐条交叉校验
+- 极端空赛程降级：源站返回空列表、全源失败、静态快照为空时前后端都安静降级
+- Tactical Paper / Night Ops Slate 对比度：两套主题的正文、控件与色块文字全部达到 WCAG AA 4.5:1
 - 快照导出脚本（注入 fetcher 模拟 Codeforces）、快照不含任何私人规划数据、源全挂时保留上一份快照
-- 珊瑚朱红内联 SVG Favicon 存在性与配色 / 描边校验
-- 找队友海报契约：弹窗与 1080×1350 canvas、矩阵与规划卡片均有入口、表单不预设任何个人信息
+- 陶土朱红内联 SVG Favicon 存在性、配色 / 描边校验，以及图标底色与页面主色 token 同源校验
+- 找队友海报契约：弹窗与 1080×1350 canvas、矩阵与规划卡片均有入口、表单不预设任何个人信息、海报色板与主题 token 同源
 - 静态托管降级契约：`./data/snapshot.json` 读取、个人规划落 `localStorage`、相对路径兜底
 - `.github/workflows/update-contest-radar.yml`：每 6 小时调度、导出并提交快照
 - 深色模式契约：双主题 `color-scheme`、表单控件 token、`option`/禁用态/表头/弹窗/滚动条/SVG 文字的对比度规则
@@ -176,11 +234,14 @@ python -m unittest discover -s tests -v
 
 ```
 contest-radar/
+├── index.html     # GitHub Pages 根目录入口，自动跳转到 static/index.html
 ├── server.py      # HTTP 服务 + 路由 + 实时缓存
 ├── catalog.py     # 高含金量竞赛权威图谱
 ├── roadmap.py     # 四年三轨竞赛路线图数据
 ├── radar.py       # 实时源抓取与解析
 ├── planner.py     # SQLite 持久化 + Markdown 导出
+├── docs/
+│   └── COMPETITIVE_AUDIT.md  # 竞品对标与真实痛点审计
 ├── scripts/
 │   └── export_snapshot.py  # 导出纯静态托管用的 static/data/snapshot.json
 ├── .github/
@@ -188,11 +249,14 @@ contest-radar/
 │       └── update-contest-radar.yml  # 每 6 小时自动刷新快照
 ├── static/
 │   ├── index.html
-│   ├── style.css  # Sun Pop / Night Pop 双主题
+│   ├── style.css  # Tactical Paper / Night Ops Slate 双主题
+│   ├── core.js    # 纯逻辑：冲突时段计算 + RFC 5545 .ics 生成（无 DOM 依赖）
 │   ├── app.js
 │   └── data/
 │       └── snapshot.json  # GitHub Actions 自动生成，静态托管降级用
 ├── tests/
-│   └── test_contest_radar.py
+│   ├── test_contest_radar.py
+│   └── js/
+│       └── core_harness.js  # 交给 Windows Script Host 执行的纯逻辑探针
 └── README.md
 ```

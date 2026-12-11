@@ -37,6 +37,7 @@ CONTENT_SECURITY_POLICY = (
 STATIC_FILES = {
     "index.html": "text/html; charset=utf-8",
     "style.css": "text/css; charset=utf-8",
+    "core.js": "application/javascript; charset=utf-8",
     "app.js": "application/javascript; charset=utf-8",
 }
 
